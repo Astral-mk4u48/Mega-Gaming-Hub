@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Gaming Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(90deg, #000000, #737373);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .banner {
+            text-align: center;
+            border: 3px solid #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .banner h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .banner p {
+            font-size: 1.2em;
+            color: #ffd700;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .game-btn {
+            background: linear-gradient(90deg, #000000, #737373);
+            border: 2px solid #fff;
+            color: #fff;
+            padding: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+            background: linear-gradient(90deg, #737373, #000000);
+        }
+
+        .game-screen {
+            display: none;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .game-screen.active {
+            display: block;
+        }
+
+        .game-title {
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.9);
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+        }
+
+        button {
+            background: linear-gradient(90deg, #000000, #737373);
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #737373, #000000);
+            transform: scale(1.05);
+        }
+
+        .back-btn {
+            background: #e74c3c;
+            margin-top: 20px;
+        }
+
+        .back-btn:hover {
+            background: #c0392b;
+        }
+
+        .output {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffd700;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            gap: 5px;
+            margin: 20px auto;
+            width: fit-content;
+        }
+
+        .cell {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #fff;
+            font-size: 3em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cell:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .pattern-display {
+            text-align: center;
+            font-size: 1.5em;
+            line-height: 2em;
+            margin: 20px 0;
+        }
+
+        .hp-bar {
+            background: #333;
+            height: 25px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .hp-fill {
+            background: linear-gradient(90deg, #e74c3c, #c0392b);
+            height: 100%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        canvas {
+            display: block;
+            margin: 20px auto;
+            border: 3px solid #fff;
+            border-radius: 5px;
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="banner">
+            <h1>🎮 MEGA GAMING HUB 🎮</h1>
+            <p>YOUR ULTIMATE GAMING DESTINATION (By: Pavan)</p>
+        </div>
+
+        <div id="mainMenu">
+            <div class="game-grid">
+                <button class="game-btn" onclick="showGame('dice')">🎲 Dice Roller</button>
+                <button class="game-btn" onclick="showGame('guess')">🔢 Guess Number</button>
+                <button class="game-btn" onclick="showGame('pattern')">🔤 Letters Pattern</button>
+                <button class="game-btn" onclick="showGame('memory')">🧠 Memory Game</button>
+                <button class="game-btn" onclick="showGame('password')">🔐 Password Challenge</button>
+                <button class="game-btn" onclick="showGame('quest')">⚔️ Endless Tower</button>
+                <button class="game-btn" onclick="showGame('quiz')">📚 Math Quiz</button>
+                <button class="game-btn" onclick="showGame('rps')">✊ Rock Paper Scissors</button>
+                <button class="game-btn" onclick="showGame('swg')">🐍 Snake Water Gun</button>
+                <button class="game-btn" onclick="showGame('ttt')">❌ Tic Tac Toe</button>
+                <button class="game-btn" onclick="showGame('word')">📝 Word Guessing</button>
+                <button class="game-btn" onclick="showGame('snake')">🐍 Snake Game</button>
+                <button class="game-btn" onclick="showGame('shooter')">🚀 Space Shooter</button>
+                <button class="game-btn" onclick="showGame('dodger')">⭐ Star Dodger</button>
+            </div>
+        </div>
+
+        <div id="diceGame" class="game-screen"></div>
+        <div id="guessGame" class="game-screen"></div>
+        <div id="patternGame" class="game-screen"></div>
+        <div id="memoryGame" class="game-screen"></div>
+        <div id="passwordGame" class="game-screen"></div>
+        <div id="questGame" class="game-screen"></div>
+        <div id="quizGame" class="game-screen"></div>
+        <div id="rpsGame" class="game-screen"></div>
+        <div id="swgGame" class="game-screen"></div>
+        <div id="tttGame" class="game-screen"></div>
+        <div id="wordGame" class="game-screen"></div>
+        <div id="snakeGame" class="game-screen"></div>
+        <div id="shooterGame" class="game-screen"></div>
+        <div id="dodgerGame" class="game-screen"></div>
+    </div>
+
+    <script>
+        let currentGame = null;
+        let gameState = {};
+
+        function showGame(game) {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
+            currentGame = game;
+            
+            switch(game) {
+                case 'dice': initDice(); break;
+                case 'guess': initGuess(); break;
+                case 'pattern': initPattern(); break;
+                case 'memory': initMemory(); break;
+                case 'password': initPassword(); break;
+                case 'quest': initQuest(); break;
+                case 'quiz': initQuiz(); break;
+                case 'rps': initRPS(); break;
+                case 'swg': initSWG(); break;
+                case 'ttt': initTTT(); break;
+                case 'word': initWord(); break;
+                case 'snake': initSnake(); break;
+                case 'shooter': initShooter(); break;
+                case 'dodger': initDodger(); break;
+            }
+        }
+
+        function backToMenu() {
+            document.querySelectorAll('.game-screen').forEach(s => {
+                s.classList.remove('active');
+                s.innerHTML = '';
+            });
+            document.getElementById('mainMenu').style.display = 'block';
+            currentGame = null;
+            gameState = {};
+        }
+
+        // DICE ROLLING SIMULATOR
+        function initDice() {
+            const screen = document.getElementById('diceGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">🎲 DICE ROLLING SIMULATOR 🎲</h2>
+                <input type="number" id="numDice" placeholder="Number of dice" min="1" value="2">
+                <input type="number" id="numSides" placeholder="Number of sides" min="2" value="6">
+                <button onclick="rollDice()">Roll Dice</button>
+                <div id="diceOutput" class="output"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+        }
+
+        function rollDice() {
+            const num = parseInt(document.getElementById('numDice').value) || 1;
+            const sides = parseInt(document.getElementById('numSides').value) || 6;
+            const rolls = [];
+            let output = '<h3>Results:</h3>';
+            
+            for(let i = 0; i < num; i++) {
+                const roll = Math.floor(Math.random() * sides) + 1;
+                rolls.push(roll);
+                output += `<p>Roll ${i+1}: ${roll}</p>`;
+            }
+            
+            const sum = rolls.reduce((a,b) => a+b, 0);
+            output += `<p><strong>Sum: ${sum}</strong></p>`;
+            output += `<p><strong>Highest: ${Math.max(...rolls)}</strong></p>`;
+            output += `<p><strong>Lowest: ${Math.min(...rolls)}</strong></p>`;
+            
+            document.getElementById('diceOutput').innerHTML = output;
+        }
+
+        // GUESS THE NUMBER
+        function initGuess() {
+            const screen = document.getElementById('guessGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">🔢 GUESS THE NUMBER 🔢</h2>
+                <select id="guessLevel">
+                    <option value="50">Level 1: 1-50</option>
+                    <option value="100">Level 2: 1-100</option>
+                    <option value="500">Level 3: 1-500</option>
+                </select>
+                <button onclick="startGuess()">Start Game</button>
+                <div id="guessOutput" class="output"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+        }
+
+        function startGuess() {
+            const max = parseInt(document.getElementById('guessLevel').value);
+            gameState.target = Math.floor(Math.random() * max) + 1;
+            gameState.attempts = 0;
+            
+            document.getElementById('guessOutput').innerHTML = `
+                <p>I'm thinking of a number between 1 and ${max}!</p>
+                <input type="number" id="guessInput" placeholder="Enter your guess">
+                <button onclick="makeGuess(${max})">Guess</button>
+                <div id="guessResult"></div>
+            `;
+        }
+
+        function makeGuess(max) {
+            const guess = parseInt(document.getElementById('guessInput').value);
+            gameState.attempts++;
+            let result = '';
+            
+            if(guess === gameState.target) {
+                result = `<p style="color: #2ecc71;">🎉 Correct in ${gameState.attempts} attempts!</p>`;
+                result += '<button onclick="startGuess()">Play Again</button>';
+            } else if(gameState.attempts >= 15) {
+                result = `<p style="color: #e74c3c;">Too many attempts! The number was ${gameState.target}</p>`;
+                result += '<button onclick="startGuess()">Play Again</button>';
+            } else if(guess < gameState.target) {
+                result = `<p>Too low! Attempts: ${gameState.attempts}/15</p>`;
+            } else {
+                result = `<p>Too high! Attempts: ${gameState.attempts}/15</p>`;
+            }
+            
+            document.getElementById('guessResult').innerHTML = result;
+        }
+
+        // LETTERS PATTERN
+        function initPattern() {
+            const screen = document.getElementById('patternGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">🔤 LETTERS PATTERN 🔤</h2>
+                <input type="text" id="letter1" maxlength="1" placeholder="Letter 1">
+                <input type="text" id="letter2" maxlength="1" placeholder="Letter 2">
+                <input type="text" id="letter3" maxlength="1" placeholder="Letter 3">
+                <input type="text" id="letter4" maxlength="1" placeholder="Letter 4">
+                <input type="text" id="letter5" maxlength="1" placeholder="Letter 5">
+                <select id="patternType">
+                    <option value="rhombus">Rhombus</option>
+                    <option value="triangle">Right Triangle</option>
+                </select>
+                <button onclick="generatePattern()">Generate Pattern</button>
+                <div id="patternOutput" class="output pattern-display"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+        }
+
+        function generatePattern() {
+            const letters = [];
+            for(let i = 1; i <= 5; i++) {
+                const val = document.getElementById('letter'+i).value.toUpperCase();
+                if(val) letters.push(val);
+            }
+            
+            if(letters.length === 0) return;
+            
+            const type = document.getElementById('patternType').value;
+            let output = '';
+            
+            if(type === 'rhombus') {
+                for(let i = 1; i <= letters.length; i++) {
+                    output += letters.slice(0, i).join(' ') + '<br>';
+                }
+                for(let i = letters.length - 1; i > 0; i--) {
+                    output += letters.slice(0, i).join(' ') + '<br>';
+                }
+            } else {
+                for(let i = 1; i <= letters.length; i++) {
+                    output += letters.slice(0, i).join(' ') + '<br>';
+                }
+            }
+            
+            document.getElementById('patternOutput').innerHTML = output;
+        }
+
+        // MEMORY GAME
+        function initMemory() {
+            const screen = document.getElementById('memoryGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">🧠 MEMORY NUMBER GAME 🧠</h2>
+                <button onclick="startMemory()">Start Game</button>
+                <div id="memoryOutput" class="output"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+        }
+
+        function startMemory() {
+            const numbers = [];
+            for(let i = 0; i < 5; i++) {
+                numbers.push(Math.floor(Math.random() * 90) + 10);
+            }
+            gameState.memoryNumbers = numbers;
+            
+            document.getElementById('memoryOutput').innerHTML = `
+                <h3>MEMORIZE: ${numbers.join(' ')}</h3>
+                <p>Numbers will disappear in 7 seconds...</p>
+            `;
+            
+            setTimeout(() => {
+                document.getElementById('memoryOutput').innerHTML = `
+                    <p>What were the numbers?</p>
+                    <input type="text" id="memoryInput" placeholder="Enter 5 numbers separated by spaces">
+                    <button onclick="checkMemory()">Submit</button>
+                `;
+            }, 7000);
+        }
+
+        function checkMemory() {
+            const input = document.getElementById('memoryInput').value.split(' ');
+            const correct = gameState.memoryNumbers.map(String);
+            
+            let result = '';
+            if(JSON.stringify(input) === JSON.stringify(correct)) {
+                result = '<p style="color: #2ecc71;">🎉 PERFECT! Your memory is incredible!</p>';
+            } else {
+                result = '<p style="color: #e74c3c;">Not quite! Keep practicing.</p>';
+                result += `<p>You entered: ${input.join(' ')}</p>`;
+                result += `<p>Correct: ${correct.join(' ')}</p>`;
+            }
+            result += '<button onclick="startMemory()">Play Again</button>';
+            
+            document.getElementById('memoryOutput').innerHTML = result;
+        }
+
+        // PASSWORD STRENGTH CHALLENGE
+        function initPassword() {
+            const screen = document.getElementById('passwordGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">🔐 PASSWORD STRENGTH CHALLENGE 🔐</h2>
+                <p>Create a Strong Password in 3 tries!</p>
+                <p>Rules: Min 8 chars, letters, numbers, and special characters</p>
+                <div id="passwordOutput" class="output"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+            startPasswordGame();
+        }
+
+        function startPasswordGame() {
+            gameState.pwAttempts = 3;
+            updatePasswordUI();
+        }
+
+        function updatePasswordUI() {
+            document.getElementById('passwordOutput').innerHTML = `
+                <p>Attempts left: ${gameState.pwAttempts}</p>
+                <input type="text" id="pwInput" placeholder="Enter password">
+                <button onclick="checkPasswordStrength()">Check Password</button>
+                <div id="pwResult"></div>
+            `;
+        }
+
+        function checkPasswordStrength() {
+            const pw = document.getElementById('pwInput').value;
+            let strength = 'Weak';
+            
+            if(pw.length >= 8) {
+                const hasLetter = /[a-zA-Z]/.test(pw);
+                const hasNumber = /[0-9]/.test(pw);
+                const hasSpecial = /[!@#$%^&*()\-_=+\[\];:,.<>/?|`~]/.test(pw);
+                
+                if(hasLetter && hasNumber && hasSpecial) strength = 'Strong';
+                else if(hasLetter && hasNumber) strength = 'Medium';
+            }
+            
+            let result = '';
+            if(strength === 'Strong') {
+                result = '<p style="color: #2ecc71;">🎉 Success! You created a Strong password!</p>';
+                result += '<button onclick="startPasswordGame()">Play Again</button>';
+            } else {
+                gameState.pwAttempts--;
+                result = `<p style="color: #e67e22;">That password is ${strength}.</p>`;
+                
+                if(gameState.pwAttempts > 0) {
+                    result += '<p>Try again!</p>';
+                    setTimeout(updatePasswordUI, 1000);
+                } else {
+                    result += '<p style="color: #e74c3c;">Game Over! You couldn\'t create a strong enough password.</p>';
+                    result += '<button onclick="startPasswordGame()">Play Again</button>';
+                }
+            }
+            
+            document.getElementById('pwResult').innerHTML = result;
+        }
+
+        // QUEST GAME - THE ENDLESS TOWER
+        function initQuest() {
+            const screen = document.getElementById('questGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">⚔️ THE ENDLESS TOWER ⚔️</h2>
+                <input type="text" id="heroName" placeholder="Enter hero name">
+                <select id="heroClass">
+                    <option value="Warrior">Warrior (High HP)</option>
+                    <option value="Mage">Mage (High Attack)</option>
+                    <option value="Rogue">Rogue (Balanced)</option>
+                </select>
+                <button onclick="startQuest()">Begin Adventure</button>
+                <div id="questOutput" class="output"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+        }
+
+        function startQuest() {
+            const name = document.getElementById('heroName').value || 'Hero';
+            const job = document.getElementById('heroClass').value;
+            
+            gameState.player = {
+                name: name,
+                job: job,
+                level: 1,
+                xp: 0,
+                potions: 3
+            };
+            
+            if(job === 'Warrior') {
+                gameState.player.maxHp = 150;
+                gameState.player.atk = [15, 25];
+                gameState.player.ability = 'Shield Bash';
+            } else if(job === 'Mage') {
+                gameState.player.maxHp = 80;
+                gameState.player.atk = [30, 45];
+                gameState.player.ability = 'Fireball';
+            } else {
+                gameState.player.maxHp = 110;
+                gameState.player.atk = [20, 30];
+                gameState.player.ability = 'Backstab';
+            }
+            
+            gameState.player.hp = gameState.player.maxHp;
+            spawnEnemy();
+        }
+
+        function spawnEnemy() {
+            const enemies = [
+                {name: "Shadow Rat", hp: 40, atk: [5, 10], xp: 20},
+                {name: "Skeleton Archer", hp: 70, atk: [10, 15], xp: 40},
+                {name: "Stone Golem", hp: 120, atk: [15, 20], xp: 80},
+                {name: "Dragon Acolyte", hp: 200, atk: [25, 35], xp: 150}
+            ];
+            
+            const idx = Math.min(gameState.player.level - 1, enemies.length - 1);
+            gameState.enemy = {...enemies[idx]};
+            updateQuestBattle();
+        }
+
+        function updateQuestBattle() {
+            const p = gameState.player;
+            const e = gameState.enemy;
+            
+            if(p.hp <= 0) {
+                document.getElementById('questOutput').innerHTML = `
+                    <p style="color: #e74c3c;">💀 You fell in battle. Game Over.</p>
+                    <p>Final Level: ${p.level}</p>
+                    <button onclick="initQuest()">Try Again</button>
+                `;
+                return;
+            }
+            
+            if(e.hp <= 0) {
+                p.xp += e.xp;
+                let msg = `<p style="color: #2ecc71;">🏆 You defeated the ${e.name}! +${e.xp} XP</p>`;
+                
+                if(p.xp >= 50 * p.level) {
+                    p.level++;
+                    p.maxHp += 20;
+                    p.hp = p.maxHp;
+                    msg += `<p style="color: #ffd700;">✨ LEVEL UP! You are now Level ${p.level}!</p>`;
+                }
+                
+                msg += '<button onclick="spawnEnemy()">Continue Deeper</button>';
+                msg += '<button onclick="initQuest()">End Adventure</button>';
+                document.getElementById('questOutput').innerHTML = msg;
+                return;
+            }
+            
+            const hpPercent = (p.hp / p.maxHp) * 100;
+            
+            document.getElementById('questOutput').innerHTML = `
+                <h3>${p.name} (${p.job}) - Level ${p.level}</h3>
+                <div class="hp-bar">
+                    <div class="hp-fill" style="width: ${hpPercent}%">HP: ${p.hp}/${p.maxHp}</div>
+                </div>
+                <p>Potions: ${p.potions} | XP: ${p.xp}</p>
+                <hr>
+                <h3>🚩 ${e.name}</h3>
+                <p>HP: ${e.hp}</p>
+                <hr>
+                <div class="action-buttons">
+                    <button onclick="questAction('attack')">⚔️ Attack</button>
+                    <button onclick="questAction('special')">🔥 ${p.ability}</button>
+                    <button onclick="questAction('defend')">🛡️ Defend</button>
+                    <button onclick="questAction('heal')">🧪 Heal</button>
+                </div>
+                <div id="battleLog"></div>
+            `;
+        }
+
+        function questAction(action) {
+            const p = gameState.player;
+            const e = gameState.enemy;
+            let log = '';
+            let defending = false;
+            
+            if(action === 'attack') {
+                const dmg = Math.floor(Math.random() * (p.atk[1] - p.atk[0] + 1)) + p.atk[0];
+                e.hp -= dmg;
+                log += `<p>💥 You hit for ${dmg} damage!</p>`;
+            } else if(action === 'special') {
+                const dmg = Math.floor(Math.random() * p.atk[1]) + p.atk[1];
+                e.hp -= dmg;
+                log += `<p>🔥 ${p.ability} deals ${dmg} damage!</p>`;
+            } else if(action === 'defend') {
+                defending = true;
+                log += `<p>🛡️ You brace for the next attack!</p>`;
+            } else if(action === 'heal') {
+                if(p.potions > 0) {
+                    p.hp = Math.min(p.maxHp, p.hp + 50);
+                    p.potions--;
+                    log += `<p>🧪 You drank a potion! +50 HP</p>`;
+                } else {
+                    log += `<p>❌ No potions left!</p>`;
+                }
+            }
+            
+            if(e.hp > 0) {
+                let eDmg = Math.floor(Math.random() * (e.atk[1] - e.atk[0] + 1)) + e.atk[0];
+                if(defending) eDmg = Math.floor(eDmg / 2);
+                p.hp -= eDmg;
+                log += `<p>⚠️ ${e.name} deals ${eDmg} damage!</p>`;
+            }
+            
+            document.getElementById('battleLog').innerHTML = log;
+            setTimeout(updateQuestBattle, 1500);
+        }
+
+        // MATH QUIZ
+        function initQuiz() {
+            const screen = document.getElementById('quizGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">📚 THE EASIEST MATH QUIZ 📚</h2>
+                <button onclick="startQuiz()">Start Quiz</button>
+                <div id="quizOutput" class="output"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+        }
+
+        function startQuiz() {
+            gameState.quizQuestions = [
+                {q: "What is 4 + 4?", a: 8},
+                {q: "What is 12 - 5?", a: 7},
+                {q: "What is 3 multiplied by 3?", a: 9},
+                {q: "What is 20 divided by 10?", a: 2},
+                {q: "What is (2 * 5) + 1?", a: 11}
+            ];
+            gameState.quizIndex = 0;
+            gameState.quizScore = 0;
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if(gameState.quizIndex >= gameState.quizQuestions.length) {
+                document.getElementById('quizOutput').innerHTML = `
+                    <h3>QUIZ FINISHED!</h3>
+                    <p>Your final score: ${gameState.quizScore} out of 5</p>
+                    <button onclick="startQuiz()">Take Again</button>
+                `;
+                return;
+            }
+            
+            const q = gameState.quizQuestions[gameState.quizIndex];
+            document.getElementById('quizOutput').innerHTML = `
+                <p>Question ${gameState.quizIndex + 1}: ${q.q}</p>
+                <input type="number" id="quizAnswer" placeholder="Your answer">
+                <button onclick="submitQuizAnswer()">Submit Answer</button>
+            `;
+        }
+
+        function submitQuizAnswer() {
+            const userAnswer = parseInt(document.getElementById('quizAnswer').value);
+            const q = gameState.quizQuestions[gameState.quizIndex];
+            
+            if(userAnswer === q.a) {
+                gameState.quizScore++;
+                alert('Correct!');
+            } else {
+                alert(`Wrong! The answer is ${q.a}`);
+            }
+            
+            gameState.quizIndex++;
+            showQuizQuestion();
+        }
+
+        // ROCK PAPER SCISSORS
+        function initRPS() {
+            const screen = document.getElementById('rpsGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">✊ ROCK PAPER SCISSORS ✋</h2>
+                <div class="action-buttons">
+                    <button onclick="playRPS('rock')">✊ Rock</button>
+                    <button onclick="playRPS('paper')">✋ Paper</button>
+                    <button onclick="playRPS('scissors')">✌️ Scissors</button>
+                </div>
+                <div id="rpsOutput" class="output"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+        }
+
+        function playRPS(choice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const comp = choices[Math.floor(Math.random() * 3)];
+            let result = '';
+            
+            if(choice === comp) {
+                result = `You chose ${choice}, Computer chose ${comp}. It's a TIE!`;
+            } else if(
+                (choice === 'rock' && comp === 'scissors') ||
+                (choice === 'paper' && comp === 'rock') ||
+                (choice === 'scissors' && comp === 'paper')
+            ) {
+                result = `You chose ${choice}, Computer chose ${comp}. YOU WIN! 🎉`;
+            } else {
+                result = `You chose ${choice}, Computer chose ${comp}. YOU LOSE! 😢`;
+            }
+            
+            document.getElementById('rpsOutput').innerHTML = `<p>${result}</p>`;
+        }
+
+        // SNAKE WATER GUN
+        function initSWG() {
+            const screen = document.getElementById('swgGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">🐍 SNAKE WATER GUN 💦</h2>
+                <input type="number" id="swgRounds" placeholder="Number of rounds" value="3" min="1">
+                <button onclick="startSWG()">Start Game</button>
+                <div id="swgOutput" class="output"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+        }
+
+        function startSWG() {
+            const rounds = parseInt(document.getElementById('swgRounds').value) || 3;
+            gameState.swgRounds = rounds;
+            gameState.swgCurrent = 0;
+            gameState.swgPlayerScore = 0;
+            gameState.swgCompScore = 0;
+            showSWGRound();
+        }
+
+        function showSWGRound() {
+            if(gameState.swgCurrent >= gameState.swgRounds) {
+                document.getElementById('swgOutput').innerHTML = `
+                    <h3>GAME OVER!</h3>
+                    <p>Final Score - You: ${gameState.swgPlayerScore}, Computer: ${gameState.swgCompScore}</p>
+                    <button onclick="startSWG()">Play Again</button>
+                `;
+                return;
+            }
+            
+            document.getElementById('swgOutput').innerHTML = `
+                <p>Round ${gameState.swgCurrent + 1} of ${gameState.swgRounds}</p>
+                <p>Score - You: ${gameState.swgPlayerScore}, Computer: ${gameState.swgCompScore}</p>
+                <div class="action-buttons">
+                    <button onclick="playSWG('S')">🐍 Snake</button>
+                    <button onclick="playSWG('W')">💦 Water</button>
+                    <button onclick="playSWG('G')">🔫 Gun</button>
+                </div>
+                <div id="swgRoundResult"></div>
+            `;
+        }
+
+        function playSWG(choice) {
+            const choices = ['S', 'W', 'G'];
+            const comp = choices[Math.floor(Math.random() * 3)];
+            let result = '';
+            
+            if(choice === comp) {
+                result = 'Tie!';
+            } else if(
+                (choice === 'S' && comp === 'W') ||
+                (choice === 'W' && comp === 'G') ||
+                (choice === 'G' && comp === 'S')
+            ) {
+                result = 'You win this round!';
+                gameState.swgPlayerScore++;
+            } else {
+                result = 'Computer wins this round!';
+                gameState.swgCompScore++;
+            }
+            
+            document.getElementById('swgRoundResult').innerHTML = `<p>Computer chose: ${comp}. ${result}</p>`;
+            gameState.swgCurrent++;
+            setTimeout(showSWGRound, 2000);
+        }
+
+        // TIC TAC TOE
+        function initTTT() {
+            const screen = document.getElementById('tttGame');
+            screen.classList.add('active');
+            gameState.tttBoard = Array(9).fill(' ');
+            gameState.tttPlayer = 'X';
+            screen.innerHTML = `
+                <h2 class="game-title">❌ TIC TAC TOE ⭕</h2>
+                <p>Position numbers: 1-9 (left to right, top to bottom)</p>
+                <div id="tttBoard" class="board"></div>
+                <div id="tttStatus" class="output"></div>
+                <button onclick="resetTTT()">New Game</button>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+            updateTTTBoard();
+        }
+
+        function updateTTTBoard() {
+            let html = '';
+            for(let i = 0; i < 9; i++) {
+                html += `<div class="cell" onclick="makeTTTMove(${i})">${gameState.tttBoard[i]}</div>`;
+            }
+            document.getElementById('tttBoard').innerHTML = html;
+            document.getElementById('tttStatus').innerHTML = `<p>Player ${gameState.tttPlayer}'s turn</p>`;
+        }
+
+        function makeTTTMove(pos) {
+            if(gameState.tttBoard[pos] !== ' ') return;
+            
+            gameState.tttBoard[pos] = gameState.tttPlayer;
+            
+            if(checkTTTWinner()) {
+                document.getElementById('tttBoard').innerHTML = '';
+                for(let i = 0; i < 9; i++) {
+                    document.getElementById('tttBoard').innerHTML += `<div class="cell">${gameState.tttBoard[i]}</div>`;
+                }
+                document.getElementById('tttStatus').innerHTML = `<p style="color: #2ecc71;">Player ${gameState.tttPlayer} WINS! 🎉</p>`;
+                return;
+            }
+            
+            if(!gameState.tttBoard.includes(' ')) {
+                document.getElementById('tttStatus').innerHTML = `<p style="color: #e67e22;">It's a DRAW!</p>`;
+                return;
+            }
+            
+            gameState.tttPlayer = gameState.tttPlayer === 'X' ? 'O' : 'X';
+            updateTTTBoard();
+        }
+
+        function checkTTTWinner() {
+            const wins = [
+                [0,1,2], [3,4,5], [6,7,8],
+                [0,3,6], [1,4,7], [2,5,8],
+                [0,4,8], [2,4,6]
+            ];
+            
+            for(let w of wins) {
+                if(gameState.tttBoard[w[0]] !== ' ' &&
+                   gameState.tttBoard[w[0]] === gameState.tttBoard[w[1]] &&
+                   gameState.tttBoard[w[1]] === gameState.tttBoard[w[2]]) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function resetTTT() {
+            initTTT();
+        }
+
+        // WORD GUESSING GAME
+        function initWord() {
+            const screen = document.getElementById('wordGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">📝 WORD GUESSING GAME 📝</h2>
+                <button onclick="startWord()">Start Game</button>
+                <div id="wordOutput" class="output"></div>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+        }
+
+        function startWord() {
+            const words = ["spark", "harvest", "thunder", "mist", "ripple", "lantern", "echo", "crystal", "marble", "shadow"];
+            gameState.wordTarget = words[Math.floor(Math.random() * words.length)];
+            gameState.wordGuessed = Array(gameState.wordTarget.length).fill('_');
+            gameState.wordAttempts = 8;
+            updateWordDisplay();
+        }
+
+        function updateWordDisplay() {
+            if(gameState.wordAttempts <= 0) {
+                document.getElementById('wordOutput').innerHTML = `
+                    <p style="color: #e74c3c;">Out of tries! The word was: ${gameState.wordTarget}</p>
+                    <button onclick="startWord()">Play Again</button>
+                `;
+                return;
+            }
+            
+            if(!gameState.wordGuessed.includes('_')) {
+                document.getElementById('wordOutput').innerHTML = `
+                    <p style="color: #2ecc71;">You guessed it! The word was: ${gameState.wordTarget} 🎉</p>
+                    <button onclick="startWord()">Play Again</button>
+                `;
+                return;
+            }
+            
+            document.getElementById('wordOutput').innerHTML = `
+                <p>Guess the word: ${gameState.wordGuessed.join(' ')}</p>
+                <p>Attempts left: ${gameState.wordAttempts}</p>
+                <input type="text" id="wordLetter" maxlength="1" placeholder="Enter a letter">
+                <button onclick="guessWordLetter()">Guess</button>
+            `;
+        }
+
+        function guessWordLetter() {
+            const letter = document.getElementById('wordLetter').value.toLowerCase();
+            if(!letter) return;
+            
+            let found = false;
+            for(let i = 0; i < gameState.wordTarget.length; i++) {
+                if(gameState.wordTarget[i] === letter) {
+                    gameState.wordGuessed[i] = letter;
+                    found = true;
+                }
+            }
+            
+            if(!found) {
+                gameState.wordAttempts--;
+            }
+            
+            updateWordDisplay();
+        }
+
+        // SNAKE GAME
+        function initSnake() {
+            const screen = document.getElementById('snakeGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">🐍 SNAKE GAME 🐍</h2>
+                <p>Use Arrow Keys to move</p>
+                <canvas id="snakeCanvas" width="400" height="400"></canvas>
+                <p id="snakeScore">Score: 0</p>
+                <button onclick="initSnake()">Restart</button>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+            
+            const canvas = document.getElementById('snakeCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            gameState.snake = [{x: 200, y: 200}];
+            gameState.snakeDir = {x: 20, y: 0};
+            gameState.snakeFood = {x: Math.floor(Math.random() * 20) * 20, y: Math.floor(Math.random() * 20) * 20};
+            gameState.snakeScore = 0;
+            gameState.snakeRunning = true;
+            
+            document.addEventListener('keydown', handleSnakeKey);
+            
+            function gameLoop() {
+                if(!gameState.snakeRunning) return;
+                
+                const head = {
+                    x: gameState.snake[0].x + gameState.snakeDir.x,
+                    y: gameState.snake[0].y + gameState.snakeDir.y
+                };
+                
+                if(head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) {
+                    gameState.snakeRunning = false;
+                    alert('Game Over! Score: ' + gameState.snakeScore);
+                    return;
+                }
+                
+                for(let segment of gameState.snake) {
+                    if(head.x === segment.x && head.y === segment.y) {
+                        gameState.snakeRunning = false;
+                        alert('Game Over! Score: ' + gameState.snakeScore);
+                        return;
+                    }
+                }
+                
+                gameState.snake.unshift(head);
+                
+                if(head.x === gameState.snakeFood.x && head.y === gameState.snakeFood.y) {
+                    gameState.snakeScore++;
+                    document.getElementById('snakeScore').textContent = 'Score: ' + gameState.snakeScore;
+                    gameState.snakeFood = {
+                        x: Math.floor(Math.random() * 20) * 20,
+                        y: Math.floor(Math.random() * 20) * 20
+                    };
+                } else {
+                    gameState.snake.pop();
+                }
+                
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, 400, 400);
+                
+                ctx.fillStyle = '#0f0';
+                for(let segment of gameState.snake) {
+                    ctx.fillRect(segment.x, segment.y, 18, 18);
+                }
+                
+                ctx.fillStyle = '#f00';
+                ctx.fillRect(gameState.snakeFood.x, gameState.snakeFood.y, 18, 18);
+                
+                setTimeout(gameLoop, 100);
+            }
+            
+            gameLoop();
+        }
+
+        function handleSnakeKey(e) {
+            if(!gameState.snakeRunning) return;
+            
+            if(e.key === 'ArrowLeft' && gameState.snakeDir.x === 0) {
+                gameState.snakeDir = {x: -20, y: 0};
+            } else if(e.key === 'ArrowRight' && gameState.snakeDir.x === 0) {
+                gameState.snakeDir = {x: 20, y: 0};
+            } else if(e.key === 'ArrowUp' && gameState.snakeDir.y === 0) {
+                gameState.snakeDir = {x: 0, y: -20};
+            } else if(e.key === 'ArrowDown' && gameState.snakeDir.y === 0) {
+                gameState.snakeDir = {x: 0, y: 20};
+            }
+        }
+
+        // SPACE SHOOTER
+        function initShooter() {
+            const screen = document.getElementById('shooterGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">🚀 SPACE SHOOTER 🚀</h2>
+                <p>Move mouse to control ship, Click to shoot</p>
+                <canvas id="shooterCanvas" width="600" height="600"></canvas>
+                <p id="shooterScore">Score: 0</p>
+                <button onclick="initShooter()">Restart</button>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+            
+            const canvas = document.getElementById('shooterCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            gameState.shooterPlayer = {x: 300, y: 550, width: 40, height: 30};
+            gameState.shooterBullets = [];
+            gameState.shooterEnemies = [];
+            gameState.shooterScore = 0;
+            gameState.shooterRunning = true;
+            
+            canvas.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                gameState.shooterPlayer.x = e.clientX - rect.left - 20;
+            });
+            
+            canvas.addEventListener('click', () => {
+                gameState.shooterBullets.push({
+                    x: gameState.shooterPlayer.x + 17,
+                    y: gameState.shooterPlayer.y
+                });
+            });
+            
+            function gameLoop() {
+                if(!gameState.shooterRunning) return;
+                
+                if(Math.random() < 0.03) {
+                    gameState.shooterEnemies.push({
+                        x: Math.random() * 560,
+                        y: -30,
+                        speed: 2 + Math.random() * 3
+                    });
+                }
+                
+                gameState.shooterBullets = gameState.shooterBullets.filter(b => {
+                    b.y -= 8;
+                    return b.y > 0;
+                });
+                
+                gameState.shooterEnemies = gameState.shooterEnemies.filter(e => {
+                    e.y += e.speed;
+                    
+                    if(e.y > 600) return false;
+                    
+                    if(e.x < gameState.shooterPlayer.x + 40 &&
+                       e.x + 30 > gameState.shooterPlayer.x &&
+                       e.y < gameState.shooterPlayer.y + 30 &&
+                       e.y + 30 > gameState.shooterPlayer.y) {
+                        gameState.shooterRunning = false;
+                        alert('Game Over! Score: ' + gameState.shooterScore);
+                        return false;
+                    }
+                    
+                    return true;
+                });
+                
+                for(let i = gameState.shooterBullets.length - 1; i >= 0; i--) {
+                    for(let j = gameState.shooterEnemies.length - 1; j >= 0; j--) {
+                        const b = gameState.shooterBullets[i];
+                        const e = gameState.shooterEnemies[j];
+                        if(b && e && b.x > e.x && b.x < e.x + 30 && b.y > e.y && b.y < e.y + 30) {
+                            gameState.shooterBullets.splice(i, 1);
+                            gameState.shooterEnemies.splice(j, 1);
+                            gameState.shooterScore += 10;
+                            document.getElementById('shooterScore').textContent = 'Score: ' + gameState.shooterScore;
+                            break;
+                        }
+                    }
+                }
+                
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, 600, 600);
+                
+                ctx.fillStyle = '#0f0';
+                ctx.fillRect(gameState.shooterPlayer.x, gameState.shooterPlayer.y, 40, 30);
+                
+                ctx.fillStyle = '#fff';
+                for(let b of gameState.shooterBullets) {
+                    ctx.fillRect(b.x, b.y, 4, 10);
+                }
+                
+                ctx.fillStyle = '#f0f';
+                for(let e of gameState.shooterEnemies) {
+                    ctx.fillRect(e.x, e.y, 30, 30);
+                }
+                
+                requestAnimationFrame(gameLoop);
+            }
+            
+            gameLoop();
+        }
+
+        // STAR DODGER
+        function initDodger() {
+            const screen = document.getElementById('dodgerGame');
+            screen.classList.add('active');
+            screen.innerHTML = `
+                <h2 class="game-title">⭐ STAR DODGER ⭐</h2>
+                <p>Use Arrow Keys to dodge falling stars</p>
+                <canvas id="dodgerCanvas" width="600" height="600"></canvas>
+                <p id="dodgerScore">Score: 0</p>
+                <button onclick="initDodger()">Restart</button>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+            
+            const canvas = document.getElementById('dodgerCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            gameState.dodgerPlayer = {x: 275, y: 550, size: 50};
+            gameState.dodgerStars = [];
+            gameState.dodgerScore = 0;
+            gameState.dodgerSpeed = 5;
+            gameState.dodgerRunning = true;
+            
+            document.addEventListener('keydown', handleDodgerKey);
+            
+            function gameLoop() {
+                if(!gameState.dodgerRunning) return;
+                
+                if(Math.random() < 0.05) {
+                    gameState.dodgerStars.push({
+                        x: Math.random() * 550,
+                        y: 0,
+                        size: 50
+                    });
+                }
+                
+                gameState.dodgerStars = gameState.dodgerStars.filter(s => {
+                    s.y += gameState.dodgerSpeed;
+                    
+                    if(s.y > 600) {
+                        gameState.dodgerScore++;
+                        document.getElementById('dodgerScore').textContent = 'Score: ' + gameState.dodgerScore;
+                        
+                        if(gameState.dodgerScore % 5 === 0) {
+                            gameState.dodgerSpeed += 1;
+                        }
+                        return false;
+                    }
+                    
+                    if(s.x < gameState.dodgerPlayer.x + 50 &&
+                       s.x + 50 > gameState.dodgerPlayer.x &&
+                       s.y < gameState.dodgerPlayer.y + 50 &&
+                       s.y + 50 > gameState.dodgerPlayer.y) {
+                        gameState.dodgerRunning = false;
+                        alert('Game Over! Score: ' + gameState.dodgerScore);
+                        return false;
+                    }
+                    
+                    return true;
+                });
+                
+                ctx.fillStyle = '#000';
+                ctx.fillRect(0, 0, 600, 600);
+                
+                ctx.fillStyle = '#ff0';
+                ctx.fillRect(gameState.dodgerPlayer.x, gameState.dodgerPlayer.y, 50, 50);
+                
+                ctx.fillStyle = '#f00';
+                for(let s of gameState.dodgerStars) {
+                    ctx.fillRect(s.x, s.y, 50, 50);
+                }
+                
+                requestAnimationFrame(gameLoop);
+            }
+            
+            gameLoop();
+        }
+
+        function handleDodgerKey(e) {
+            if(!gameState.dodgerRunning) return;
+            
+            if(e.key === 'ArrowLeft') {
+                gameState.dodgerPlayer.x = Math.max(0, gameState.dodgerPlayer.x - 50);
+            } else if(e.key === 'ArrowRight') {
+                gameState.dodgerPlayer.x = Math.min(550, gameState.dodgerPlayer.x + 50);
+            }
+        }
+    </script>
+</body>
+</html>
