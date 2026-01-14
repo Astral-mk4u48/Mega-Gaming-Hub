@@ -35,6 +35,85 @@
             margin-bottom: 30px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 10px;
+            position: relative;
+        }
+
+        .settings-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s;
+            border: 2px solid #fff;
+        }
+
+        .settings-icon:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: rotate(90deg);
+        }
+
+        .settings-screen {
+            display: none;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .settings-screen.active {
+            display: block;
+        }
+
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .preset-btn {
+            padding: 30px 15px;
+            border-radius: 10px;
+            border: 3px solid #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .preset-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .color-picker-group {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .color-picker-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .color-input {
+            width: 100%;
+            height: 50px;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 0;
         }
 
         .banner h1 {
@@ -204,6 +283,49 @@
             border-radius: 5px;
             background: #000;
         }
+
+        .c4-board {
+            display: inline-block;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .c4-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 60px);
+            gap: 5px;
+        }
+
+        .c4-column-btn {
+            width: 60px;
+            height: 40px;
+            background: rgba(255,255,255,0.3);
+            border: 2px solid #fff;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: all 0.3s;
+        }
+
+        .c4-column-btn:hover {
+            background: rgba(255,255,255,0.5);
+            transform: scale(1.05);
+        }
+
+        .c4-cell {
+            width: 60px;
+            height: 60px;
+            background: rgba(50,50,150,0.5);
+            border: 2px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+        }
     </style>
 </head>
 <body>
@@ -211,6 +333,55 @@
         <div class="banner">
             <h1>🎮 MEGA GAMING HUB 🎮</h1>
             <p>YOUR ULTIMATE GAMING DESTINATION (By: Pavan)</p>
+            <div class="settings-icon" onclick="showSettings()">⚙️</div>
+        </div>
+
+        <div id="settingsScreen" class="settings-screen">
+            <h2 class="game-title">⚙️ SETTINGS ⚙️</h2>
+            
+            <h3 style="margin-top: 20px;">Color Presets</h3>
+            <div class="preset-grid">
+                <div class="preset-btn" style="background: linear-gradient(90deg, #000000, #737373); color: #fff;" onclick="applyPreset('#000000', '#737373', '#fff')">
+                    Default<br>Black & Gray
+                </div>
+                <div class="preset-btn" style="background: linear-gradient(90deg, #667eea, #764ba2); color: #fff;" onclick="applyPreset('#667eea', '#764ba2', '#fff')">
+                    Purple Dream
+                </div>
+                <div class="preset-btn" style="background: linear-gradient(90deg, #f093fb, #f5576c); color: #fff;" onclick="applyPreset('#f093fb', '#f5576c', '#fff')">
+                    Pink Sunset
+                </div>
+                <div class="preset-btn" style="background: linear-gradient(90deg, #4facfe, #00f2fe); color: #fff;" onclick="applyPreset('#4facfe', '#00f2fe', '#fff')">
+                    Ocean Blue
+                </div>
+                <div class="preset-btn" style="background: linear-gradient(90deg, #43e97b, #38f9d7); color: #000;" onclick="applyPreset('#43e97b', '#38f9d7', '#000')">
+                    Mint Green
+                </div>
+                <div class="preset-btn" style="background: linear-gradient(90deg, #fa709a, #fee140); color: #000;" onclick="applyPreset('#fa709a', '#fee140', '#000')">
+                    Summer Vibes
+                </div>
+                <div class="preset-btn" style="background: linear-gradient(90deg, #30cfd0, #330867); color: #fff;" onclick="applyPreset('#30cfd0', '#330867', '#fff')">
+                    Deep Ocean
+                </div>
+                <div class="preset-btn" style="background: linear-gradient(90deg, #ff0844, #ffb199); color: #fff;" onclick="applyPreset('#ff0844', '#ffb199', '#fff')">
+                    Fire & Ice
+                </div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Custom Colors</h3>
+            <div class="color-picker-group">
+                <label>Gradient Start Color:</label>
+                <input type="color" id="gradientStart" class="color-input" value="#000000">
+                
+                <label>Gradient End Color:</label>
+                <input type="color" id="gradientEnd" class="color-input" value="#737373">
+                
+                <label>Text Color:</label>
+                <input type="color" id="textColor" class="color-input" value="#ffffff">
+                
+                <button onclick="applyCustomColors()" style="width: 100%; margin-top: 20px; padding: 15px;">Apply Custom Colors</button>
+            </div>
+
+            <button class="back-btn" onclick="closeSettings()">Close Settings</button>
         </div>
 
         <div id="mainMenu">
@@ -219,7 +390,7 @@
                 <button class="game-btn" onclick="showGame('guess')">🔢 Guess Number</button>
                 <button class="game-btn" onclick="showGame('pattern')">🔤 Letters Pattern</button>
                 <button class="game-btn" onclick="showGame('memory')">🧠 Memory Game</button>
-                <button class="game-btn" onclick="showGame('password')">🔐 Password Challenge</button>
+                <button class="game-btn" onclick="showGame('password')">🔒 Password Challenge</button>
                 <button class="game-btn" onclick="showGame('quest')">⚔️ Endless Tower</button>
                 <button class="game-btn" onclick="showGame('quiz')">📚 Math Quiz</button>
                 <button class="game-btn" onclick="showGame('rps')">✊ Rock Paper Scissors</button>
@@ -229,6 +400,7 @@
                 <button class="game-btn" onclick="showGame('snake')">🐍 Snake Game</button>
                 <button class="game-btn" onclick="showGame('shooter')">🚀 Space Shooter</button>
                 <button class="game-btn" onclick="showGame('dodger')">⭐ Star Dodger</button>
+                <button class="game-btn" onclick="showGame('connect4')">🔴 Connect 4</button>
             </div>
         </div>
 
@@ -246,11 +418,65 @@
         <div id="snakeGame" class="game-screen"></div>
         <div id="shooterGame" class="game-screen"></div>
         <div id="dodgerGame" class="game-screen"></div>
+        <div id="connect4Game" class="game-screen"></div>
     </div>
 
     <script>
         let currentGame = null;
         let gameState = {};
+        let currentTheme = {
+            gradientStart: '#000000',
+            gradientEnd: '#737373',
+            textColor: '#ffffff'
+        };
+
+        function showSettings() {
+            document.getElementById('mainMenu').style.display = 'none';
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('settingsScreen').classList.add('active');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsScreen').classList.remove('active');
+            document.getElementById('mainMenu').style.display = 'block';
+        }
+
+        function applyPreset(startColor, endColor, textColor) {
+            currentTheme.gradientStart = startColor;
+            currentTheme.gradientEnd = endColor;
+            currentTheme.textColor = textColor;
+            updateTheme();
+        }
+
+        function applyCustomColors() {
+            currentTheme.gradientStart = document.getElementById('gradientStart').value;
+            currentTheme.gradientEnd = document.getElementById('gradientEnd').value;
+            currentTheme.textColor = document.getElementById('textColor').value;
+            updateTheme();
+        }
+
+        function updateTheme() {
+            const gradient = `linear-gradient(90deg, ${currentTheme.gradientStart}, ${currentTheme.gradientEnd})`;
+            
+            document.body.style.background = gradient;
+            document.body.style.color = currentTheme.textColor;
+            
+            document.querySelectorAll('.game-btn').forEach(btn => {
+                btn.style.background = gradient;
+                btn.style.color = currentTheme.textColor;
+            });
+            
+            document.querySelectorAll('button').forEach(btn => {
+                if(!btn.classList.contains('back-btn')) {
+                    btn.style.background = gradient;
+                    btn.style.color = currentTheme.textColor;
+                }
+            });
+            
+            document.querySelectorAll('.game-title').forEach(title => {
+                title.style.color = currentTheme.textColor;
+            });
+        }
 
         function showGame(game) {
             document.getElementById('mainMenu').style.display = 'none';
@@ -272,6 +498,7 @@
                 case 'snake': initSnake(); break;
                 case 'shooter': initShooter(); break;
                 case 'dodger': initDodger(); break;
+                case 'connect4': initConnect4(); break;
             }
         }
 
@@ -473,7 +700,7 @@
             const screen = document.getElementById('passwordGame');
             screen.classList.add('active');
             screen.innerHTML = `
-                <h2 class="game-title">🔐 PASSWORD STRENGTH CHALLENGE 🔐</h2>
+                <h2 class="game-title">🔒 PASSWORD STRENGTH CHALLENGE 🔒</h2>
                 <p>Create a Strong Password in 3 tries!</p>
                 <p>Rules: Min 8 chars, letters, numbers, and special characters</p>
                 <div id="passwordOutput" class="output"></div>
@@ -1254,6 +1481,128 @@
             } else if(e.key === 'ArrowRight') {
                 gameState.dodgerPlayer.x = Math.min(550, gameState.dodgerPlayer.x + 50);
             }
+        }
+
+        // CONNECT 4
+        function initConnect4() {
+            const screen = document.getElementById('connect4Game');
+            screen.classList.add('active');
+            gameState.c4Board = Array(6).fill(null).map(() => Array(7).fill(' '));
+            gameState.c4Player = '🔴';
+            screen.innerHTML = `
+                <h2 class="game-title">🔴 CONNECT 4 🟡</h2>
+                <p>Click a column to drop your disc</p>
+                <div style="text-align: center;">
+                    <div class="c4-board">
+                        <div id="c4Board" class="c4-grid"></div>
+                    </div>
+                </div>
+                <div id="c4Status" class="output"></div>
+                <button onclick="resetConnect4()">New Game</button>
+                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+            `;
+            updateC4Board();
+        }
+
+        function updateC4Board() {
+            let html = '';
+            
+            for(let col = 0; col < 7; col++) {
+                html += `<div class="c4-column-btn" onclick="dropC4Disc(${col})">↓</div>`;
+            }
+            
+            for(let row = 0; row < 6; row++) {
+                for(let col = 0; col < 7; col++) {
+                    const cell = gameState.c4Board[row][col];
+                    html += `<div class="c4-cell">${cell}</div>`;
+                }
+            }
+            
+            document.getElementById('c4Board').innerHTML = html;
+            document.getElementById('c4Status').innerHTML = `<p>Current Player: ${gameState.c4Player}</p>`;
+        }
+
+        function dropC4Disc(col) {
+            let row = -1;
+            for(let r = 5; r >= 0; r--) {
+                if(gameState.c4Board[r][col] === ' ') {
+                    row = r;
+                    break;
+                }
+            }
+            
+            if(row === -1) return;
+            
+            gameState.c4Board[row][col] = gameState.c4Player;
+            
+            if(checkC4Winner(row, col)) {
+                updateC4BoardStatic();
+                document.getElementById('c4Status').innerHTML = `<p style="color: #2ecc71;">Player ${gameState.c4Player} WINS! 🎉</p>`;
+                return;
+            }
+            
+            let full = true;
+            for(let c = 0; c < 7; c++) {
+                if(gameState.c4Board[0][c] === ' ') {
+                    full = false;
+                    break;
+                }
+            }
+            
+            if(full) {
+                document.getElementById('c4Status').innerHTML = `<p style="color: #e67e22;">It's a DRAW!</p>`;
+                return;
+            }
+            
+            gameState.c4Player = gameState.c4Player === '🔴' ? '🟡' : '🔴';
+            updateC4Board();
+        }
+
+        function updateC4BoardStatic() {
+            let html = '';
+            
+            for(let col = 0; col < 7; col++) {
+                html += `<div class="c4-cell" style="background: transparent; border: none;"></div>`;
+            }
+            
+            for(let row = 0; row < 6; row++) {
+                for(let col = 0; col < 7; col++) {
+                    const cell = gameState.c4Board[row][col];
+                    html += `<div class="c4-cell">${cell}</div>`;
+                }
+            }
+            
+            document.getElementById('c4Board').innerHTML = html;
+        }
+
+        function checkC4Winner(row, col) {
+            const player = gameState.c4Board[row][col];
+            
+            let count = 1;
+            for(let c = col - 1; c >= 0 && gameState.c4Board[row][c] === player; c--) count++;
+            for(let c = col + 1; c < 7 && gameState.c4Board[row][c] === player; c++) count++;
+            if(count >= 4) return true;
+            
+            count = 1;
+            for(let r = row - 1; r >= 0 && gameState.c4Board[r][col] === player; r--) count++;
+            for(let r = row + 1; r < 6 && gameState.c4Board[r][col] === player; r++) count++;
+            if(count >= 4) return true;
+            
+            count = 1;
+            for(let i = 1; row - i >= 0 && col - i >= 0 && gameState.c4Board[row - i][col - i] === player; i++) count++;
+            for(let i = 1; row + i < 6 && col + i < 7 && gameState.c4Board[row + i][col + i] === player; i++) count++;
+            if(count >= 4) return true;
+            
+            count = 1;
+            for(let i = 1; row - i >= 0 && col + i < 7 && gameState.c4Board[row - i][col + i] === player; i++) count++;
+            for(let i = 1; row + i < 6 && col - i >= 0 && gameState.c4Board[row + i][col - i] === player; i++) count++;
+            if(count >= 4) return true;
+            
+            return false;
+        }
+
+        function resetConnect4() {
+            initConnect4();
         }
     </script>
 </body>
