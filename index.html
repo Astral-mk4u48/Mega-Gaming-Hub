@@ -2895,13 +2895,6 @@
                 if(imagesLoadedCount === 2) imagesLoaded = true;
             };
             
-            dinoImg.onerror = () => {
-                console.log('Dino image failed to load, using fallback');
-            };
-            
-            cactusImg.onerror = () => {
-                console.log('Cactus image failed to load, using fallback');
-            };
             
             gameState.dinoPlayer = {x: 50, y: 200, vy: 0, jumping: false, width: 40, height: 50};
             gameState.dinoObstacles = [];
