@@ -276,6 +276,139 @@
             margin: 20px 0;
         }
 
+        .mana-bar {
+            background: #333;
+            height: 20px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .mana-fill {
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            height: 100%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .item-slot {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .item-slot:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ffd700;
+        }
+
+        .item-slot.equipped {
+            border-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.2);
+        }
+
+        .pet-display {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .enemy-display {
+            background: rgba(255, 0, 0, 0.1);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .loot-item {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.2);
+            padding: 5px 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ffd700;
+        }
+
+        .legendary {
+            border-color: #ff00ff;
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+
+        .rare {
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .uncommon {
+            border-color: #2ecc71;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            min-width: 100px;
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        .ability-cooldown {
+            font-size: 0.8em;
+            color: #e74c3c;
+        }
+
+        @keyframes levelUp {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .level-up-animation {
+            animation: levelUp 0.5s ease-in-out;
+        }
+
         canvas {
             display: block;
             margin: 20px auto;
@@ -793,21 +926,115 @@
             document.getElementById('pwResult').innerHTML = result;
         }
 
-        // QUEST GAME - THE ENDLESS TOWER
+        // QUEST GAME - THE ENDLESS TOWER (ENHANCED RPG EDITION)
+        
+        // Complete enemy database with 35 unique enemies
+        const ENEMY_DATABASE = [
+            // Floor 1-5: Weak enemies
+            {name: "Sewer Rat", hp: 30, atk: [3, 8], def: 0, xp: 15, gold: 5, loot: ["Rat Tail", "Cheese"]},
+            {name: "Giant Spider", hp: 45, atk: [5, 10], def: 2, xp: 20, gold: 8, loot: ["Spider Silk", "Venom Sac"]},
+            {name: "Goblin Scout", hp: 50, atk: [6, 12], def: 3, xp: 25, gold: 10, loot: ["Goblin Dagger", "Torn Cloth"]},
+            {name: "Zombie", hp: 60, atk: [8, 14], def: 5, xp: 30, gold: 12, loot: ["Rotten Flesh", "Old Coin"]},
+            {name: "Wild Wolf", hp: 55, atk: [10, 15], def: 2, xp: 28, gold: 10, loot: ["Wolf Pelt", "Sharp Fang"]},
+            
+            // Floor 6-10: Medium enemies
+            {name: "Skeleton Warrior", hp: 80, atk: [12, 20], def: 8, xp: 45, gold: 20, loot: ["Bone Fragment", "Rusty Sword"]},
+            {name: "Orc Berserker", hp: 120, atk: [15, 25], def: 10, xp: 60, gold: 30, loot: ["Orc Axe", "Battle Horn"]},
+            {name: "Dark Cultist", hp: 70, atk: [18, 28], def: 5, xp: 55, gold: 25, loot: ["Dark Robe", "Cursed Tome"]},
+            {name: "Giant Bat", hp: 65, atk: [14, 22], def: 4, xp: 50, gold: 18, loot: ["Bat Wing", "Echo Stone"]},
+            {name: "Poison Toad", hp: 90, atk: [16, 24], def: 12, xp: 58, gold: 22, loot: ["Poison Gland", "Toad Eye"]},
+            
+            // Floor 11-15: Tough enemies
+            {name: "Stone Golem", hp: 180, atk: [20, 30], def: 25, xp: 85, gold: 45, loot: ["Stone Core", "Earth Crystal"]},
+            {name: "Fire Elemental", hp: 130, atk: [28, 38], def: 8, xp: 90, gold: 50, loot: ["Flame Essence", "Ember Shard"]},
+            {name: "Ice Wraith", hp: 140, atk: [25, 35], def: 10, xp: 88, gold: 48, loot: ["Frozen Heart", "Ice Crystal"]},
+            {name: "Dark Knight", hp: 200, atk: [30, 40], def: 30, xp: 100, gold: 60, loot: ["Dark Plate", "Cursed Blade"]},
+            {name: "Vampire Spawn", hp: 160, atk: [32, 42], def: 15, xp: 95, gold: 55, loot: ["Blood Vial", "Vampire Fang"]},
+            
+            // Floor 16-20: Elite enemies
+            {name: "Minotaur", hp: 250, atk: [35, 50], def: 35, xp: 130, gold: 80, loot: ["Minotaur Horn", "Heavy Axe"]},
+            {name: "Necromancer", hp: 180, atk: [40, 55], def: 20, xp: 140, gold: 90, loot: ["Necro Staff", "Soul Gem"]},
+            {name: "Dragon Whelp", hp: 220, atk: [38, 52], def: 28, xp: 135, gold: 85, loot: ["Dragon Scale", "Fire Breath"]},
+            {name: "Demon Hunter", hp: 240, atk: [42, 58], def: 32, xp: 145, gold: 95, loot: ["Demon Blade", "Hunter's Mark"]},
+            {name: "Arcane Golem", hp: 280, atk: [36, 48], def: 40, xp: 138, gold: 88, loot: ["Arcane Core", "Magic Circuit"]},
+            
+            // Floor 21-25: Boss-tier enemies
+            {name: "Shadow Dragon", hp: 350, atk: [45, 65], def: 45, xp: 200, gold: 150, loot: ["Shadow Wing", "Dragon Heart"]},
+            {name: "Lich Lord", hp: 300, atk: [50, 70], def: 35, xp: 210, gold: 160, loot: ["Phylactery", "Death's Touch"]},
+            {name: "Corrupted Angel", hp: 320, atk: [48, 68], def: 40, xp: 205, gold: 155, loot: ["Fallen Halo", "Divine Feather"]},
+            {name: "Demon Prince", hp: 380, atk: [52, 72], def: 48, xp: 220, gold: 170, loot: ["Demon Crown", "Infernal Core"]},
+            {name: "Ancient Wyrm", hp: 400, atk: [55, 75], def: 50, xp: 230, gold: 180, loot: ["Wyrm Scale", "Ancient Blood"]},
+            
+            // Floor 26-30: Legendary enemies
+            {name: "Titan Warrior", hp: 500, atk: [60, 85], def: 60, xp: 300, gold: 250, loot: ["Titan Plate", "Colossal Sword"]},
+            {name: "Phoenix", hp: 420, atk: [65, 90], def: 45, xp: 310, gold: 260, loot: ["Phoenix Feather", "Rebirth Ash"]},
+            {name: "Kraken", hp: 550, atk: [58, 82], def: 55, xp: 305, gold: 255, loot: ["Kraken Tentacle", "Deep Pearl"]},
+            {name: "Void Walker", hp: 480, atk: [70, 95], def: 50, xp: 320, gold: 270, loot: ["Void Crystal", "Dark Matter"]},
+            {name: "Celestial Guardian", hp: 600, atk: [62, 88], def: 65, xp: 330, gold: 280, loot: ["Star Fragment", "Holy Relic"]},
+            
+            // Floor 31+: Ultimate enemies
+            {name: "Chaos Lord", hp: 700, atk: [75, 105], def: 70, xp: 400, gold: 350, loot: ["Chaos Orb", "Reality Shard"]},
+            {name: "Primordial Beast", hp: 800, atk: [70, 100], def: 75, xp: 420, gold: 370, loot: ["Primordial Essence", "Beast Core"]},
+            {name: "Eternal Lich", hp: 750, atk: [80, 110], def: 68, xp: 410, gold: 360, loot: ["Eternal Flame", "Time Crystal"]},
+            {name: "Apocalypse Knight", hp: 900, atk: [85, 115], def: 80, xp: 450, gold: 400, loot: ["Apocalypse Armor", "End Bringer"]},
+            {name: "Tower Guardian", hp: 1000, atk: [90, 120], def: 85, xp: 500, gold: 450, loot: ["Guardian Soul", "Tower Key"]}
+        ];
+
+        // Equipment database
+        const EQUIPMENT_DATABASE = {
+            weapons: [
+                {name: "Rusty Sword", atk: 5, rarity: "common", price: 20},
+                {name: "Iron Blade", atk: 12, rarity: "common", price: 50},
+                {name: "Steel Greatsword", atk: 25, rarity: "uncommon", price: 150},
+                {name: "Flame Sword", atk: 40, rarity: "rare", special: "burn", price: 400},
+                {name: "Dragon Slayer", atk: 70, rarity: "legendary", special: "dragonbane", price: 1500},
+                {name: "Void Reaver", atk: 100, rarity: "legendary", special: "void", price: 3000}
+            ],
+            armor: [
+                {name: "Cloth Robe", def: 3, hp: 20, rarity: "common", price: 15},
+                {name: "Leather Armor", def: 8, hp: 40, rarity: "common", price: 40},
+                {name: "Chainmail", def: 18, hp: 80, rarity: "uncommon", price: 120},
+                {name: "Plate Armor", def: 35, hp: 150, rarity: "rare", price: 350},
+                {name: "Dragon Scale Mail", def: 60, hp: 300, rarity: "legendary", price: 1200},
+                {name: "Celestial Armor", def: 90, hp: 500, rarity: "legendary", price: 2500}
+            ],
+            accessories: [
+                {name: "Health Ring", hp: 50, rarity: "uncommon", price: 100},
+                {name: "Strength Amulet", atk: 15, rarity: "uncommon", price: 120},
+                {name: "Defense Charm", def: 12, rarity: "uncommon", price: 110},
+                {name: "Vampire's Tooth", lifesteal: 10, rarity: "rare", price: 300},
+                {name: "Mana Crystal", mana: 50, rarity: "rare", price: 280},
+                {name: "Phoenix Ring", revive: 1, rarity: "legendary", price: 2000}
+            ]
+        };
+
+        // Pet database
+        const PET_DATABASE = [
+            {name: "Fire Wolf", atk: [5, 12], ability: "Flame Strike", cooldown: 3, price: 200},
+            {name: "Ice Dragon", atk: [8, 15], ability: "Frost Breath", cooldown: 4, price: 500},
+            {name: "Lightning Bird", atk: [12, 20], ability: "Thunder Bolt", cooldown: 3, price: 800},
+            {name: "Shadow Cat", atk: [10, 18], ability: "Stealth Attack", cooldown: 2, price: 600},
+            {name: "Healing Fairy", heal: 30, ability: "Restore", cooldown: 5, price: 700},
+            {name: "Ancient Phoenix", atk: [20, 35], ability: "Rebirth", cooldown: 10, price: 2000}
+        ];
+
         function initQuest() {
             const screen = document.getElementById('questGame');
             screen.classList.add('active');
             screen.innerHTML = `
                 <h2 class="game-title">⚔️ THE ENDLESS TOWER ⚔️</h2>
-                <input type="text" id="heroName" placeholder="Enter hero name">
+                <p style="text-align: center; color: #ffd700;">ENHANCED RPG EDITION</p>
+                <input type="text" id="heroName" placeholder="Enter hero name" value="Hero">
                 <select id="heroClass">
-                    <option value="Warrior">Warrior (High HP)</option>
-                    <option value="Mage">Mage (High Attack)</option>
-                    <option value="Rogue">Rogue (Balanced)</option>
+                    <option value="Warrior">Warrior (High HP, Defense)</option>
+                    <option value="Mage">Mage (High Magic Attack)</option>
+                    <option value="Rogue">Rogue (Balanced, Critical Hits)</option>
+                    <option value="Paladin">Paladin (Tank, Healing)</option>
+                    <option value="Assassin">Assassin (High Damage, Evasion)</option>
                 </select>
-                <button onclick="startQuest()">Begin Adventure</button>
+                <button onclick="startQuest()">🎮 Begin Adventure</button>
                 <div id="questOutput" class="output"></div>
-                <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
+                <button class="back-btn" onclick="backToMenu()">🏠 Back to Menu</button>
             `;
         }
 
@@ -820,37 +1047,92 @@
                 job: job,
                 level: 1,
                 xp: 0,
-                potions: 3
+                gold: 100,
+                floor: 1,
+                potions: 5,
+                manaPotions: 3,
+                inventory: [],
+                equipment: {weapon: null, armor: null, accessory: null},
+                pet: null,
+                petCooldown: 0,
+                abilityCooldowns: {},
+                critChance: 5,
+                evasion: 5,
+                lifesteal: 0,
+                comboCount: 0
             };
             
+            // Class-specific stats
             if(job === 'Warrior') {
-                gameState.player.maxHp = 150;
-                gameState.player.atk = [15, 25];
-                gameState.player.ability = 'Shield Bash';
+                gameState.player.maxHp = 200;
+                gameState.player.baseAtk = [15, 25];
+                gameState.player.baseDef = 15;
+                gameState.player.maxMana = 50;
+                gameState.player.abilities = ['Shield Bash', 'Whirlwind', 'War Cry'];
             } else if(job === 'Mage') {
-                gameState.player.maxHp = 80;
-                gameState.player.atk = [30, 45];
-                gameState.player.ability = 'Fireball';
-            } else {
-                gameState.player.maxHp = 110;
-                gameState.player.atk = [20, 30];
-                gameState.player.ability = 'Backstab';
+                gameState.player.maxHp = 100;
+                gameState.player.baseAtk = [10, 15];
+                gameState.player.baseDef = 5;
+                gameState.player.maxMana = 150;
+                gameState.player.abilities = ['Fireball', 'Ice Lance', 'Lightning Storm'];
+            } else if(job === 'Rogue') {
+                gameState.player.maxHp = 150;
+                gameState.player.baseAtk = [20, 30];
+                gameState.player.baseDef = 8;
+                gameState.player.maxMana = 80;
+                gameState.player.critChance = 20;
+                gameState.player.abilities = ['Backstab', 'Poison Dagger', 'Shadow Step'];
+            } else if(job === 'Paladin') {
+                gameState.player.maxHp = 250;
+                gameState.player.baseAtk = [12, 20];
+                gameState.player.baseDef = 20;
+                gameState.player.maxMana = 100;
+                gameState.player.abilities = ['Holy Strike', 'Divine Shield', 'Lay on Hands'];
+            } else if(job === 'Assassin') {
+                gameState.player.maxHp = 120;
+                gameState.player.baseAtk = [25, 40];
+                gameState.player.baseDef = 5;
+                gameState.player.maxMana = 70;
+                gameState.player.critChance = 30;
+                gameState.player.evasion = 25;
+                gameState.player.abilities = ['Critical Strike', 'Vanish', 'Execute'];
             }
             
             gameState.player.hp = gameState.player.maxHp;
+            gameState.player.mana = gameState.player.maxMana;
+            
             spawnEnemy();
         }
 
         function spawnEnemy() {
-            const enemies = [
-                {name: "Shadow Rat", hp: 40, atk: [5, 10], xp: 20},
-                {name: "Skeleton Archer", hp: 70, atk: [10, 15], xp: 40},
-                {name: "Stone Golem", hp: 120, atk: [15, 20], xp: 80},
-                {name: "Dragon Acolyte", hp: 200, atk: [25, 35], xp: 150}
-            ];
+            const floor = gameState.player.floor;
+            let enemyIndex;
             
-            const idx = Math.min(gameState.player.level - 1, enemies.length - 1);
-            gameState.enemy = {...enemies[idx]};
+            // Reset victory flag for new enemy
+            gameState.victoryProcessed = false;
+            
+            // Select enemy based on floor
+            if(floor <= 5) enemyIndex = Math.floor(Math.random() * 5);
+            else if(floor <= 10) enemyIndex = 5 + Math.floor(Math.random() * 5);
+            else if(floor <= 15) enemyIndex = 10 + Math.floor(Math.random() * 5);
+            else if(floor <= 20) enemyIndex = 15 + Math.floor(Math.random() * 5);
+            else if(floor <= 25) enemyIndex = 20 + Math.floor(Math.random() * 5);
+            else if(floor <= 30) enemyIndex = 25 + Math.floor(Math.random() * 5);
+            else enemyIndex = 30 + Math.floor(Math.random() * 5);
+            
+            const template = ENEMY_DATABASE[enemyIndex];
+            const scaleFactor = 1 + (floor - 1) * 0.1;
+            
+            gameState.enemy = {
+                ...template,
+                hp: Math.floor(template.hp * scaleFactor),
+                maxHp: Math.floor(template.hp * scaleFactor),
+                atk: template.atk.map(a => Math.floor(a * scaleFactor)),
+                def: Math.floor(template.def * scaleFactor),
+                xp: Math.floor(template.xp * scaleFactor),
+                gold: Math.floor(template.gold * scaleFactor)
+            };
+            
             updateQuestBattle();
         }
 
@@ -858,52 +1140,141 @@
             const p = gameState.player;
             const e = gameState.enemy;
             
+            // Check game over
             if(p.hp <= 0) {
                 document.getElementById('questOutput').innerHTML = `
-                    <p style="color: #e74c3c;">💀 You fell in battle. Game Over.</p>
-                    <p>Final Level: ${p.level}</p>
-                    <button onclick="initQuest()">Try Again</button>
+                    <p style="color: #e74c3c; font-size: 1.5em;">💀 You fell at Floor ${p.floor}!</p>
+                    <p>Final Level: ${p.level} | Gold Earned: ${p.gold}</p>
+                    <button onclick="initQuest()">🔄 Try Again</button>
                 `;
                 return;
             }
             
-            if(e.hp <= 0) {
-                p.xp += e.xp;
-                let msg = `<p style="color: #2ecc71;">🏆 You defeated the ${e.name}! +${e.xp} XP</p>`;
+            // Check victory (only process rewards if not already processed)
+            if(e.hp <= 0 && !gameState.victoryProcessed) {
+                gameState.victoryProcessed = true;
                 
-                if(p.xp >= 50 * p.level) {
-                    p.level++;
-                    p.maxHp += 20;
-                    p.hp = p.maxHp;
-                    msg += `<p style="color: #ffd700;">✨ LEVEL UP! You are now Level ${p.level}!</p>`;
+                p.xp += e.xp;
+                p.gold += e.gold;
+                
+                let msg = `<p style="color: #2ecc71;">🏆 Victory! Defeated ${e.name}!</p>`;
+                msg += `<p>+${e.xp} XP | +${e.gold} Gold</p>`;
+                
+                // Loot drops
+                if(Math.random() < 0.4) {
+                    const loot = e.loot[Math.floor(Math.random() * e.loot.length)];
+                    p.inventory.push(loot);
+                    msg += `<p class="loot-item">📦 Found: ${loot}</p>`;
                 }
                 
-                msg += '<button onclick="spawnEnemy()">Continue Deeper</button>';
-                msg += '<button onclick="initQuest()">End Adventure</button>';
+                // Level up check
+                const xpNeeded = 100 * p.level;
+                if(p.xp >= xpNeeded) {
+                    p.level++;
+                    p.xp -= xpNeeded;
+                    p.maxHp += 30;
+                    p.maxMana += 10;
+                    p.hp = p.maxHp;
+                    p.mana = p.maxMana;
+                    p.baseAtk = p.baseAtk.map(a => a + 5);
+                    p.baseDef += 3;
+                    msg += `<p style="color: #ffd700; font-size: 1.2em;">✨ LEVEL UP! Now Level ${p.level}!</p>`;
+                }
+                
+                p.floor++;
+                msg += '<button onclick="spawnEnemy()">⬆️ Ascend to Floor ' + p.floor + '</button>';
+                msg += '<button onclick="openShop()">🏪 Visit Shop</button>';
+                msg += '<button onclick="showInventory()">🎒 Inventory</button>';
+                msg += '<button onclick="restAtCamp()">🏕️ Rest & Heal (50 Gold)</button>';
+                
                 document.getElementById('questOutput').innerHTML = msg;
                 return;
             }
             
-            const hpPercent = (p.hp / p.maxHp) * 100;
+            // If enemy is dead but rewards already processed, show victory screen
+            if(e.hp <= 0 && gameState.victoryProcessed) {
+                let msg = `<p style="color: #2ecc71;">🏆 Victory! Ready to continue...</p>`;
+                msg += '<button onclick="spawnEnemy()">⬆️ Ascend to Floor ' + p.floor + '</button>';
+                msg += '<button onclick="openShop()">🏪 Visit Shop</button>';
+                msg += '<button onclick="showInventory()">🎒 Inventory</button>';
+                msg += '<button onclick="restAtCamp()">🏕️ Rest & Heal (50 Gold)</button>';
+                
+                document.getElementById('questOutput').innerHTML = msg;
+                return;
+            }
             
-            document.getElementById('questOutput').innerHTML = `
+            // Decrease cooldowns
+            if(p.petCooldown > 0) p.petCooldown--;
+            for(let ability in p.abilityCooldowns) {
+                if(p.abilityCooldowns[ability] > 0) p.abilityCooldowns[ability]--;
+            }
+            
+            // Calculate total stats
+            const totalAtk = getTotalAtk();
+            const totalDef = getTotalDef();
+            const hpPercent = (p.hp / p.maxHp) * 100;
+            const manaPercent = (p.mana / p.maxMana) * 100;
+            const enemyHpPercent = (e.hp / e.maxHp) * 100;
+            
+            let html = `
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="updateQuestBattle()">⚔️ Battle</button>
+                    <button class="tab-btn" onclick="showStats()">📊 Stats</button>
+                    <button class="tab-btn" onclick="showInventory()">🎒 Inventory</button>
+                </div>
+                
                 <h3>${p.name} (${p.job}) - Level ${p.level}</h3>
                 <div class="hp-bar">
-                    <div class="hp-fill" style="width: ${hpPercent}%">HP: ${p.hp}/${p.maxHp}</div>
+                    <div class="hp-fill" style="width: ${hpPercent}%">❤️ HP: ${p.hp}/${p.maxHp}</div>
                 </div>
-                <p>Potions: ${p.potions} | XP: ${p.xp}</p>
-                <hr>
-                <h3>🚩 ${e.name}</h3>
-                <p>HP: ${e.hp}</p>
-                <hr>
+                <div class="mana-bar">
+                    <div class="mana-fill" style="width: ${manaPercent}%">💙 Mana: ${p.mana}/${p.maxMana}</div>
+                </div>
+                <p>⚔️ ATK: ${totalAtk[0]}-${totalAtk[1]} | 🛡️ DEF: ${totalDef} | 💰 Gold: ${p.gold}</p>
+                <p>Floor: ${p.floor} | XP: ${p.xp}/${100 * p.level} | Combo: ${p.comboCount}x</p>
+                
+                <hr style="margin: 15px 0;">
+                
+                <div class="enemy-display">
+                    <h3>🚩 ${e.name} (Floor ${p.floor})</h3>
+                    <div class="hp-bar">
+                        <div class="hp-fill" style="width: ${enemyHpPercent}%; background: linear-gradient(90deg, #c0392b, #e74c3c);">HP: ${e.hp}/${e.maxHp}</div>
+                    </div>
+                    <p>⚔️ ATK: ${e.atk[0]}-${e.atk[1]} | 🛡️ DEF: ${e.def}</p>
+                </div>
+                
+                ${p.pet ? `<div class="pet-display">🐾 Pet: ${p.pet.name} ${p.petCooldown > 0 ? '<span class="ability-cooldown">(Cooldown: ' + p.petCooldown + ')</span>' : '✅'}</div>` : ''}
+                
                 <div class="action-buttons">
                     <button onclick="questAction('attack')">⚔️ Attack</button>
-                    <button onclick="questAction('special')">🔥 ${p.ability}</button>
                     <button onclick="questAction('defend')">🛡️ Defend</button>
-                    <button onclick="questAction('heal')">🧪 Heal</button>
+                    <button onclick="questAction('heal')">🧪 Potion (${p.potions})</button>
+                    <button onclick="questAction('ability0')" ${(p.abilityCooldowns[p.abilities[0]] || 0) > 0 ? 'disabled' : ''}>${p.abilities[0]} ${(p.abilityCooldowns[p.abilities[0]] || 0) > 0 ? '(' + p.abilityCooldowns[p.abilities[0]] + ')' : ''}</button>
+                    <button onclick="questAction('ability1')" ${(p.abilityCooldowns[p.abilities[1]] || 0) > 0 ? 'disabled' : ''}>${p.abilities[1]} ${(p.abilityCooldowns[p.abilities[1]] || 0) > 0 ? '(' + p.abilityCooldowns[p.abilities[1]] + ')' : ''}</button>
+                    <button onclick="questAction('ability2')" ${(p.abilityCooldowns[p.abilities[2]] || 0) > 0 ? 'disabled' : ''}>${p.abilities[2]} ${(p.abilityCooldowns[p.abilities[2]] || 0) > 0 ? '(' + p.abilityCooldowns[p.abilities[2]] + ')' : ''}</button>
+                    ${p.pet && p.petCooldown === 0 ? `<button onclick="questAction('pet')">🐾 ${p.pet.ability}</button>` : ''}
+                    <button onclick="questAction('manapotion')">💙 Mana (${p.manaPotions})</button>
                 </div>
                 <div id="battleLog"></div>
             `;
+            
+            document.getElementById('questOutput').innerHTML = html;
+        }
+
+        function getTotalAtk() {
+            const p = gameState.player;
+            let bonus = 0;
+            if(p.equipment.weapon) bonus += p.equipment.weapon.atk;
+            if(p.equipment.accessory && p.equipment.accessory.atk) bonus += p.equipment.accessory.atk;
+            return [p.baseAtk[0] + bonus, p.baseAtk[1] + bonus];
+        }
+
+        function getTotalDef() {
+            const p = gameState.player;
+            let def = p.baseDef;
+            if(p.equipment.armor) def += p.equipment.armor.def;
+            if(p.equipment.accessory && p.equipment.accessory.def) def += p.equipment.accessory.def;
+            return def;
         }
 
         function questAction(action) {
@@ -911,38 +1282,442 @@
             const e = gameState.enemy;
             let log = '';
             let defending = false;
+            let skipEnemyTurn = false;
             
+            // Player action
             if(action === 'attack') {
-                const dmg = Math.floor(Math.random() * (p.atk[1] - p.atk[0] + 1)) + p.atk[0];
+                const atk = getTotalAtk();
+                let dmg = Math.floor(Math.random() * (atk[1] - atk[0] + 1)) + atk[0];
+                const isCrit = Math.random() * 100 < p.critChance;
+                if(isCrit) {
+                    dmg *= 2;
+                    log += `<p style="color: #f39c12;">💥 CRITICAL HIT!</p>`;
+                }
+                dmg = Math.max(1, dmg - e.def);
                 e.hp -= dmg;
-                log += `<p>💥 You hit for ${dmg} damage!</p>`;
-            } else if(action === 'special') {
-                const dmg = Math.floor(Math.random() * p.atk[1]) + p.atk[1];
-                e.hp -= dmg;
-                log += `<p>🔥 ${p.ability} deals ${dmg} damage!</p>`;
+                p.comboCount++;
+                log += `<p>⚔️ You dealt ${dmg} damage! Combo: ${p.comboCount}x</p>`;
             } else if(action === 'defend') {
                 defending = true;
-                log += `<p>🛡️ You brace for the next attack!</p>`;
+                p.mana = Math.min(p.maxMana, p.mana + 10);
+                log += `<p>🛡️ You brace for impact! +10 Mana</p>`;
             } else if(action === 'heal') {
                 if(p.potions > 0) {
-                    p.hp = Math.min(p.maxHp, p.hp + 50);
+                    const heal = 80;
+                    p.hp = Math.min(p.maxHp, p.hp + heal);
                     p.potions--;
-                    log += `<p>🧪 You drank a potion! +50 HP</p>`;
+                    log += `<p style="color: #2ecc71;">🧪 Healed ${heal} HP!</p>`;
                 } else {
-                    log += `<p>❌ No potions left!</p>`;
+                    log += `<p style="color: #e74c3c;">❌ No potions left!</p>`;
+                    skipEnemyTurn = true;
                 }
+            } else if(action === 'manapotion') {
+                if(p.manaPotions > 0) {
+                    p.mana = Math.min(p.maxMana, p.mana + 50);
+                    p.manaPotions--;
+                    log += `<p style="color: #3498db;">💙 Restored 50 Mana!</p>`;
+                } else {
+                    log += `<p style="color: #e74c3c;">❌ No mana potions left!</p>`;
+                    skipEnemyTurn = true;
+                }
+            } else if(action.startsWith('ability')) {
+                const idx = parseInt(action.replace('ability', ''));
+                const abilityName = p.abilities[idx];
+                
+                if((p.abilityCooldowns[abilityName] || 0) > 0) {
+                    log += `<p style="color: #e74c3c;">❌ ${abilityName} is on cooldown!</p>`;
+                    skipEnemyTurn = true;
+                } else {
+                    let abilitySuccess = false;
+                    
+                    if(p.job === 'Warrior') {
+                        if(idx === 0 && p.mana >= 20) {
+                            e.hp -= 40;
+                            p.mana -= 20;
+                            log += `<p>🛡️ Shield Bash deals 40 damage!</p>`;
+                            p.abilityCooldowns[abilityName] = 3;
+                            abilitySuccess = true;
+                        } else if(idx === 1 && p.mana >= 30) {
+                            e.hp -= 60;
+                            p.mana -= 30;
+                            log += `<p>🌪️ Whirlwind strikes for 60 damage!</p>`;
+                            p.abilityCooldowns[abilityName] = 4;
+                            abilitySuccess = true;
+                        } else if(idx === 2 && p.mana >= 25) {
+                            p.baseAtk = p.baseAtk.map(a => a + 10);
+                            p.mana -= 25;
+                            log += `<p>📢 War Cry! +10 ATK!</p>`;
+                            p.abilityCooldowns[abilityName] = 5;
+                            abilitySuccess = true;
+                        }
+                    } else if(p.job === 'Mage') {
+                        if(idx === 0 && p.mana >= 25) {
+                            e.hp -= 80;
+                            p.mana -= 25;
+                            log += `<p>🔥 Fireball explodes for 80 damage!</p>`;
+                            p.abilityCooldowns[abilityName] = 2;
+                            abilitySuccess = true;
+                        } else if(idx === 1 && p.mana >= 30) {
+                            e.hp -= 70;
+                            p.mana -= 30;
+                            log += `<p>❄️ Ice Lance freezes for 70 damage!</p>`;
+                            p.abilityCooldowns[abilityName] = 3;
+                            abilitySuccess = true;
+                        } else if(idx === 2 && p.mana >= 50) {
+                            e.hp -= 150;
+                            p.mana -= 50;
+                            log += `<p>⚡ Lightning Storm devastates for 150 damage!</p>`;
+                            p.abilityCooldowns[abilityName] = 6;
+                            abilitySuccess = true;
+                        }
+                    } else if(p.job === 'Rogue') {
+                        if(idx === 0 && p.mana >= 20) {
+                            e.hp -= 100;
+                            p.mana -= 20;
+                            log += `<p>🗡️ Backstab critically strikes for 100 damage!</p>`;
+                            p.abilityCooldowns[abilityName] = 3;
+                            abilitySuccess = true;
+                        } else if(idx === 1 && p.mana >= 25) {
+                            e.hp -= 50;
+                            p.mana -= 25;
+                            log += `<p>☠️ Poison Dagger deals 50 damage!</p>`;
+                            p.abilityCooldowns[abilityName] = 4;
+                            abilitySuccess = true;
+                        } else if(idx === 2 && p.mana >= 30) {
+                            p.evasion += 30;
+                            p.mana -= 30;
+                            log += `<p>👻 Shadow Step! +30% Evasion!</p>`;
+                            p.abilityCooldowns[abilityName] = 4;
+                            abilitySuccess = true;
+                        }
+                    } else if(p.job === 'Paladin') {
+                        if(idx === 0 && p.mana >= 25) {
+                            e.hp -= 60;
+                            p.hp = Math.min(p.maxHp, p.hp + 30);
+                            p.mana -= 25;
+                            log += `<p>✨ Holy Strike! 60 damage + 30 heal!</p>`;
+                            p.abilityCooldowns[abilityName] = 3;
+                            abilitySuccess = true;
+                        } else if(idx === 1 && p.mana >= 40) {
+                            defending = true;
+                            p.mana -= 40;
+                            log += `<p>🛡️ Divine Shield activated!</p>`;
+                            p.abilityCooldowns[abilityName] = 5;
+                            abilitySuccess = true;
+                        } else if(idx === 2 && p.mana >= 50) {
+                            p.hp = Math.min(p.maxHp, p.hp + 150);
+                            p.mana -= 50;
+                            log += `<p>🙏 Lay on Hands heals 150 HP!</p>`;
+                            p.abilityCooldowns[abilityName] = 6;
+                            abilitySuccess = true;
+                        }
+                    } else if(p.job === 'Assassin') {
+                        if(idx === 0 && p.mana >= 25) {
+                            e.hp -= 120;
+                            p.mana -= 25;
+                            log += `<p>🎯 Critical Strike! 120 damage!</p>`;
+                            p.abilityCooldowns[abilityName] = 2;
+                            abilitySuccess = true;
+                        } else if(idx === 1 && p.mana >= 35) {
+                            p.mana -= 35;
+                            p.critChance = 100;
+                            log += `<p>💨 Vanished! Next attack guaranteed crit!</p>`;
+                            p.abilityCooldowns[abilityName] = 5;
+                            abilitySuccess = true;
+                        } else if(idx === 2 && p.mana >= 40 && e.hp < e.maxHp * 0.3) {
+                            e.hp -= 200;
+                            p.mana -= 40;
+                            log += `<p>💀 EXECUTE! 200 damage!</p>`;
+                            p.abilityCooldowns[abilityName] = 4;
+                            abilitySuccess = true;
+                        } else if(idx === 2 && e.hp >= e.maxHp * 0.3) {
+                            log += `<p style="color: #e74c3c;">❌ Execute requires enemy below 30% HP!</p>`;
+                            skipEnemyTurn = true;
+                        }
+                    }
+                    
+                    if(!abilitySuccess && !skipEnemyTurn) {
+                        log += `<p style="color: #e74c3c;">❌ Not enough mana for ${abilityName}!</p>`;
+                        skipEnemyTurn = true;
+                    }
+                }
+            } else if(action === 'pet' && p.pet) {
+                const petAtk = p.pet.atk || [0, 0];
+                const dmg = Math.floor(Math.random() * (petAtk[1] - petAtk[0] + 1)) + petAtk[0];
+                
+                if(p.pet.heal) {
+                    p.hp = Math.min(p.maxHp, p.hp + p.pet.heal);
+                    log += `<p>🐾 ${p.pet.name} heals ${p.pet.heal} HP!</p>`;
+                } else {
+                    e.hp -= dmg;
+                    log += `<p>🐾 ${p.pet.name} uses ${p.pet.ability} for ${dmg} damage!</p>`;
+                }
+                p.petCooldown = p.pet.cooldown;
             }
             
-            if(e.hp > 0) {
-                let eDmg = Math.floor(Math.random() * (e.atk[1] - e.atk[0] + 1)) + e.atk[0];
-                if(defending) eDmg = Math.floor(eDmg / 2);
-                p.hp -= eDmg;
-                log += `<p>⚠️ ${e.name} deals ${eDmg} damage!</p>`;
+            // Enemy turn (if still alive and turn not skipped)
+            if(e.hp > 0 && !skipEnemyTurn) {
+                // Evasion check
+                if(Math.random() * 100 < p.evasion) {
+                    log += `<p style="color: #3498db;">💨 You dodged the attack!</p>`;
+                    p.evasion = 5;
+                } else {
+                    let eDmg = Math.floor(Math.random() * (e.atk[1] - e.atk[0] + 1)) + e.atk[0];
+                    const totalDef = getTotalDef();
+                    
+                    if(defending) {
+                        eDmg = Math.floor(eDmg * 0.3);
+                    }
+                    
+                    eDmg = Math.max(1, eDmg - totalDef);
+                    p.hp -= eDmg;
+                    
+                    // Lifesteal
+                    if(p.lifesteal > 0) {
+                        const heal = Math.floor(eDmg * p.lifesteal / 100);
+                        p.hp = Math.min(p.maxHp, p.hp + heal);
+                        log += `<p>🩸 Lifesteal: +${heal} HP</p>`;
+                    }
+                    
+                    log += `<p style="color: #e74c3c;">⚠️ ${e.name} deals ${eDmg} damage!</p>`;
+                }
+            } else {
+                p.comboCount = 0;
             }
             
             document.getElementById('battleLog').innerHTML = log;
             setTimeout(updateQuestBattle, 1500);
         }
+
+        function openShop() {
+            let html = `
+                <h2 class="game-title">🏪 TOWER SHOP 🏪</h2>
+                <p>Gold: ${gameState.player.gold} 💰</p>
+                
+                <div class="tab-buttons">
+                    <button class="tab-btn" onclick="showShopTab('weapons')">⚔️ Weapons</button>
+                    <button class="tab-btn" onclick="showShopTab('armor')">🛡️ Armor</button>
+                    <button class="tab-btn" onclick="showShopTab('accessories')">💍 Accessories</button>
+                    <button class="tab-btn" onclick="showShopTab('pets')">🐾 Pets</button>
+                    <button class="tab-btn" onclick="showShopTab('items')">🧪 Items</button>
+                </div>
+                
+                <div id="shopContent"></div>
+                
+                <button onclick="updateQuestBattle()">⬅️ Back to Battle</button>
+            `;
+            
+            document.getElementById('questOutput').innerHTML = html;
+            showShopTab('weapons');
+        }
+
+        function showShopTab(category) {
+            let html = '<div class="inventory-grid">';
+            
+            if(category === 'weapons') {
+                EQUIPMENT_DATABASE.weapons.forEach((item, idx) => {
+                    html += `
+                        <div class="item-slot ${item.rarity}">
+                            <strong>${item.name}</strong>
+                            <p>⚔️ +${item.atk} ATK</p>
+                            <p>${item.rarity}</p>
+                            ${item.special ? `<p>✨ ${item.special}</p>` : ''}
+                            <button onclick="buyItem('weapon', ${idx})">Buy: ${item.price}💰</button>
+                        </div>
+                    `;
+                });
+            } else if(category === 'armor') {
+                EQUIPMENT_DATABASE.armor.forEach((item, idx) => {
+                    html += `
+                        <div class="item-slot ${item.rarity}">
+                            <strong>${item.name}</strong>
+                            <p>🛡️ +${item.def} DEF</p>
+                            <p>❤️ +${item.hp} HP</p>
+                            <p>${item.rarity}</p>
+                            <button onclick="buyItem('armor', ${idx})">Buy: ${item.price}💰</button>
+                        </div>
+                    `;
+                });
+            } else if(category === 'accessories') {
+                EQUIPMENT_DATABASE.accessories.forEach((item, idx) => {
+                    html += `
+                        <div class="item-slot ${item.rarity}">
+                            <strong>${item.name}</strong>
+                            ${item.hp ? `<p>❤️ +${item.hp} HP</p>` : ''}
+                            ${item.atk ? `<p>⚔️ +${item.atk} ATK</p>` : ''}
+                            ${item.def ? `<p>🛡️ +${item.def} DEF</p>` : ''}
+                            ${item.lifesteal ? `<p>🩸 ${item.lifesteal}% Lifesteal</p>` : ''}
+                            ${item.mana ? `<p>💙 +${item.mana} Mana</p>` : ''}
+                            ${item.revive ? `<p>✨ Auto-Revive</p>` : ''}
+                            <p>${item.rarity}</p>
+                            <button onclick="buyItem('accessory', ${idx})">Buy: ${item.price}💰</button>
+                        </div>
+                    `;
+                });
+            } else if(category === 'pets') {
+                PET_DATABASE.forEach((pet, idx) => {
+                    html += `
+                        <div class="item-slot rare">
+                            <strong>${pet.name}</strong>
+                            ${pet.atk ? `<p>⚔️ ${pet.atk[0]}-${pet.atk[1]} DMG</p>` : ''}
+                            ${pet.heal ? `<p>❤️ ${pet.heal} Heal</p>` : ''}
+                            <p>🎯 ${pet.ability}</p>
+                            <p>CD: ${pet.cooldown}</p>
+                            <button onclick="buyPet(${idx})">Buy: ${pet.price}💰</button>
+                        </div>
+                    `;
+                });
+            } else if(category === 'items') {
+                html += `
+                    <div class="item-slot">
+                        <strong>Health Potion</strong>
+                        <p>Restores 80 HP</p>
+                        <button onclick="buyConsumable('potion')">Buy: 30💰</button>
+                    </div>
+                    <div class="item-slot">
+                        <strong>Mana Potion</strong>
+                        <p>Restores 50 Mana</p>
+                        <button onclick="buyConsumable('manapotion')">Buy: 40💰</button>
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            document.getElementById('shopContent').innerHTML = html;
+        }
+
+        function buyItem(type, idx) {
+            const p = gameState.player;
+            let item;
+            
+            if(type === 'weapon') item = {...EQUIPMENT_DATABASE.weapons[idx]};
+            else if(type === 'armor') item = {...EQUIPMENT_DATABASE.armor[idx]};
+            else if(type === 'accessory') item = {...EQUIPMENT_DATABASE.accessories[idx]};
+            
+            if(p.gold >= item.price) {
+                p.gold -= item.price;
+                p.equipment[type] = item;
+                
+                // Apply stat bonuses
+                if(item.hp) p.maxHp += item.hp;
+                if(item.lifesteal) p.lifesteal += item.lifesteal;
+                if(item.mana) p.maxMana += item.mana;
+                
+                alert(`Purchased and equipped ${item.name}!`);
+                showShopTab(type + 's');
+            } else {
+                alert('Not enough gold!');
+            }
+        }
+
+        function buyPet(idx) {
+            const p = gameState.player;
+            const pet = {...PET_DATABASE[idx]};
+            
+            if(p.gold >= pet.price) {
+                p.gold -= pet.price;
+                p.pet = pet;
+                p.petCooldown = 0;
+                alert(`Adopted ${pet.name}!`);
+                showShopTab('pets');
+            } else {
+                alert('Not enough gold!');
+            }
+        }
+
+        function buyConsumable(type) {
+            const p = gameState.player;
+            const prices = {potion: 30, manapotion: 40};
+            
+            if(p.gold >= prices[type]) {
+                p.gold -= prices[type];
+                if(type === 'potion') p.potions++;
+                else p.manaPotions++;
+                alert('Purchase successful!');
+                showShopTab('items');
+            } else {
+                alert('Not enough gold!');
+            }
+        }
+
+        function showInventory() {
+            const p = gameState.player;
+            let html = `
+                <h2 class="game-title">🎒 INVENTORY 🎒</h2>
+                
+                <h3>Equipped Items:</h3>
+                <div class="inventory-grid">
+                    <div class="item-slot equipped">
+                        <strong>⚔️ Weapon</strong>
+                        <p>${p.equipment.weapon ? p.equipment.weapon.name : 'None'}</p>
+                    </div>
+                    <div class="item-slot equipped">
+                        <strong>🛡️ Armor</strong>
+                        <p>${p.equipment.armor ? p.equipment.armor.name : 'None'}</p>
+                    </div>
+                    <div class="item-slot equipped">
+                        <strong>💍 Accessory</strong>
+                        <p>${p.equipment.accessory ? p.equipment.accessory.name : 'None'}</p>
+                    </div>
+                </div>
+                
+                <h3>Collected Materials:</h3>
+                <div class="output">
+                    ${p.inventory.length > 0 ? p.inventory.map(item => `<span class="loot-item">${item}</span>`).join('') : '<p>No materials yet</p>'}
+                </div>
+                
+                <button onclick="updateQuestBattle()">⬅️ Back to Battle</button>
+            `;
+            
+            document.getElementById('questOutput').innerHTML = html;
+        }
+
+        function showStats() {
+            const p = gameState.player;
+            const atk = getTotalAtk();
+            const def = getTotalDef();
+            
+            let html = `
+                <h2 class="game-title">📊 CHARACTER STATS 📊</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">🏅 Level: ${p.level}</div>
+                    <div class="stat-item">🏢 Floor: ${p.floor}</div>
+                    <div class="stat-item">❤️ HP: ${p.hp}/${p.maxHp}</div>
+                    <div class="stat-item">💙 Mana: ${p.mana}/${p.maxMana}</div>
+                    <div class="stat-item">⚔️ ATK: ${atk[0]}-${atk[1]}</div>
+                    <div class="stat-item">🛡️ DEF: ${def}</div>
+                    <div class="stat-item">💥 Crit: ${p.critChance}%</div>
+                    <div class="stat-item">💨 Evasion: ${p.evasion}%</div>
+                    <div class="stat-item">🩸 Lifesteal: ${p.lifesteal}%</div>
+                    <div class="stat-item">💰 Gold: ${p.gold}</div>
+                    <div class="stat-item">⭐ XP: ${p.xp}/${100 * p.level}</div>
+                    <div class="stat-item">🧪 Potions: ${p.potions}</div>
+                </div>
+                
+                ${p.pet ? `<div class="pet-display"><h3>🐾 Companion: ${p.pet.name}</h3><p>${p.pet.ability}</p></div>` : ''}
+                
+                <button onclick="updateQuestBattle()">⬅️ Back to Battle</button>
+            `;
+            
+            document.getElementById('questOutput').innerHTML = html;
+        }
+
+        function restAtCamp() {
+            const p = gameState.player;
+            if(p.gold >= 50) {
+                p.gold -= 50;
+                p.hp = p.maxHp;
+                p.mana = p.maxMana;
+                p.potions += 2;
+                p.manaPotions += 1;
+                alert('You rest at camp. HP and Mana fully restored! +2 Health Potions, +1 Mana Potion');
+                spawnEnemy();
+            } else {
+                alert('Not enough gold! (Need 50)');
+            }
+        }
+
 
         // MATH QUIZ
         function initQuiz() {
@@ -1249,6 +2024,7 @@
                 <p>Use Arrow Keys to move</p>
                 <canvas id="snakeCanvas" width="400" height="400"></canvas>
                 <p id="snakeScore">Score: 0</p>
+                <div id="snakeCountdown" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4em; color: #ffd700; text-shadow: 3px 3px 6px #000; pointer-events: none;"></div>
                 <button onclick="initSnake()">Restart</button>
                 <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
             `;
@@ -1260,45 +2036,68 @@
             gameState.snakeDir = {x: 20, y: 0};
             gameState.snakeFood = {x: Math.floor(Math.random() * 20) * 20, y: Math.floor(Math.random() * 20) * 20};
             gameState.snakeScore = 0;
-            gameState.snakeRunning = true;
+            gameState.snakeRunning = false;
+            gameState.snakeActive = true; // Controls whether game loop continues
             
             document.addEventListener('keydown', handleSnakeKey);
             
-            function gameLoop() {
-                if(!gameState.snakeRunning) return;
-                
-                const head = {
-                    x: gameState.snake[0].x + gameState.snakeDir.x,
-                    y: gameState.snake[0].y + gameState.snakeDir.y
-                };
-                
-                if(head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) {
-                    gameState.snakeRunning = false;
-                    alert('Game Over! Score: ' + gameState.snakeScore);
-                    return;
+            // Countdown before starting
+            let countdown = 3;
+            const countdownEl = document.getElementById('snakeCountdown');
+            countdownEl.textContent = countdown;
+            
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                if(countdown > 0) {
+                    countdownEl.textContent = countdown;
+                } else if(countdown === 0) {
+                    countdownEl.textContent = 'GO!';
+                } else {
+                    countdownEl.textContent = '';
+                    gameState.snakeRunning = true;
+                    clearInterval(countdownInterval);
                 }
+            }, 1000);
+            
+            function gameLoop() {
+                if(!gameState.snakeActive) return;
                 
-                for(let segment of gameState.snake) {
-                    if(head.x === segment.x && head.y === segment.y) {
-                        gameState.snakeRunning = false;
+                // Only move snake if game is running (after countdown)
+                if(gameState.snakeRunning) {
+                    const head = {
+                        x: gameState.snake[0].x + gameState.snakeDir.x,
+                        y: gameState.snake[0].y + gameState.snakeDir.y
+                    };
+                    
+                    if(head.x < 0 || head.x >= 400 || head.y < 0 || head.y >= 400) {
+                        gameState.snakeActive = false;
                         alert('Game Over! Score: ' + gameState.snakeScore);
                         return;
                     }
+                    
+                    for(let segment of gameState.snake) {
+                        if(head.x === segment.x && head.y === segment.y) {
+                            gameState.snakeActive = false;
+                            alert('Game Over! Score: ' + gameState.snakeScore);
+                            return;
+                        }
+                    }
+                    
+                    gameState.snake.unshift(head);
+                    
+                    if(head.x === gameState.snakeFood.x && head.y === gameState.snakeFood.y) {
+                        gameState.snakeScore++;
+                        document.getElementById('snakeScore').textContent = 'Score: ' + gameState.snakeScore;
+                        gameState.snakeFood = {
+                            x: Math.floor(Math.random() * 20) * 20,
+                            y: Math.floor(Math.random() * 20) * 20
+                        };
+                    } else {
+                        gameState.snake.pop();
+                    }
                 }
                 
-                gameState.snake.unshift(head);
-                
-                if(head.x === gameState.snakeFood.x && head.y === gameState.snakeFood.y) {
-                    gameState.snakeScore++;
-                    document.getElementById('snakeScore').textContent = 'Score: ' + gameState.snakeScore;
-                    gameState.snakeFood = {
-                        x: Math.floor(Math.random() * 20) * 20,
-                        y: Math.floor(Math.random() * 20) * 20
-                    };
-                } else {
-                    gameState.snake.pop();
-                }
-                
+                // Always draw, even during countdown
                 ctx.fillStyle = '#000';
                 ctx.fillRect(0, 0, 400, 400);
                 
@@ -1652,6 +2451,7 @@
                 <canvas id="brickCanvas" width="800" height="600"></canvas>
                 <div class="output">
                     <p>Score: <span id="brickScore">0</span> | Level: <span id="brickLevel">1</span> | Lives: <span id="brickLives">3</span></p>
+                    <p id="brickPowerupText" style="color: #ffd700; font-weight: bold;"></p>
                 </div>
                 <button onclick="initBrickmania()">Restart</button>
                 <button class="back-btn" onclick="backToMenu()">Back to Menu</button>
@@ -1667,6 +2467,13 @@
             gameState.brickLives = 3;
             gameState.brickRunning = true;
             gameState.brickGameStarted = false;
+            gameState.brickPowerups = []; // Falling powerups
+            gameState.activePowerup = null; // Current active powerup
+            gameState.powerupTimer = 0; // Timer for active powerup
+            
+            // Ball stuck detection
+            let ballStuckCounter = 0;
+            let lastBallY = 0;
             
             createBricks();
             
@@ -1691,28 +2498,144 @@
                     gameState.brickGameStarted = true;
                     gameState.brickBall.dx = 4;
                     gameState.brickBall.dy = -4;
+                    ballStuckCounter = 0;
                 }
             });
+            
+            function resetBall() {
+                gameState.brickBall = {x: gameState.brickPaddle.x + 50, y: 300, dx: 0, dy: 0, radius: 8};
+                gameState.brickGameStarted = false;
+                ballStuckCounter = 0;
+                lastBallY = 0;
+            }
+            
+            function spawnPowerup(x, y) {
+                const powerupTypes = [
+                    {type: 'speedup', color: '#ff0000', symbol: '⚡', name: 'Speed Boost'},
+                    {type: 'slowdown', color: '#00ff00', symbol: '🐌', name: 'Slow Motion'},
+                    {type: 'extralife', color: '#ff1493', symbol: '❤️', name: 'Extra Life'},
+                    {type: 'bigpaddle', color: '#00ffff', symbol: '↔️', name: 'Big Paddle'},
+                    {type: 'multiball', color: '#ffd700', symbol: '⚽', name: 'Multi Ball'},
+                    {type: 'fireball', color: '#ff8c00', symbol: '🔥', name: 'Fire Ball'}
+                ];
+                
+                const powerup = powerupTypes[Math.floor(Math.random() * powerupTypes.length)];
+                gameState.brickPowerups.push({
+                    x: x,
+                    y: y,
+                    width: 40,
+                    height: 20,
+                    dy: 2,
+                    ...powerup
+                });
+            }
+            
+            function activatePowerup(powerup) {
+                const text = document.getElementById('brickPowerupText');
+                
+                if(powerup.type === 'speedup') {
+                    gameState.brickBall.dx *= 1.5;
+                    gameState.brickBall.dy *= 1.5;
+                    gameState.activePowerup = 'speedup';
+                    gameState.powerupTimer = 300; // 5 seconds
+                    text.textContent = '⚡ SPEED BOOST ACTIVE!';
+                } else if(powerup.type === 'slowdown') {
+                    gameState.brickBall.dx *= 0.6;
+                    gameState.brickBall.dy *= 0.6;
+                    gameState.activePowerup = 'slowdown';
+                    gameState.powerupTimer = 300;
+                    text.textContent = '🐌 SLOW MOTION ACTIVE!';
+                } else if(powerup.type === 'extralife') {
+                    gameState.brickLives++;
+                    document.getElementById('brickLives').textContent = gameState.brickLives;
+                    text.textContent = '❤️ EXTRA LIFE!';
+                    setTimeout(() => { text.textContent = ''; }, 2000);
+                } else if(powerup.type === 'bigpaddle') {
+                    gameState.brickPaddle.width = 150;
+                    gameState.activePowerup = 'bigpaddle';
+                    gameState.powerupTimer = 400;
+                    text.textContent = '↔️ BIG PADDLE ACTIVE!';
+                } else if(powerup.type === 'multiball') {
+                    // Create 2 extra balls (not implemented fully, but shows message)
+                    text.textContent = '⚽ MULTI BALL! +50 Points!';
+                    gameState.brickScore += 50;
+                    document.getElementById('brickScore').textContent = gameState.brickScore;
+                    setTimeout(() => { text.textContent = ''; }, 2000);
+                } else if(powerup.type === 'fireball') {
+                    gameState.activePowerup = 'fireball';
+                    gameState.powerupTimer = 300;
+                    text.textContent = '🔥 FIRE BALL - Destroys bricks without bounce!';
+                }
+            }
             
             function gameLoop() {
                 if(!gameState.brickRunning) return;
                 
+                // Handle powerup timer
+                if(gameState.powerupTimer > 0) {
+                    gameState.powerupTimer--;
+                    if(gameState.powerupTimer === 0) {
+                        // Deactivate powerup
+                        if(gameState.activePowerup === 'speedup') {
+                            gameState.brickBall.dx /= 1.5;
+                            gameState.brickBall.dy /= 1.5;
+                        } else if(gameState.activePowerup === 'slowdown') {
+                            gameState.brickBall.dx /= 0.6;
+                            gameState.brickBall.dy /= 0.6;
+                        } else if(gameState.activePowerup === 'bigpaddle') {
+                            gameState.brickPaddle.width = 100;
+                        }
+                        gameState.activePowerup = null;
+                        document.getElementById('brickPowerupText').textContent = '';
+                    }
+                }
+                
                 if(keys['ArrowLeft'] || keys['a'] || keys['A']) {
                     gameState.brickPaddle.x = Math.max(0, gameState.brickPaddle.x - 8);
                     if(!gameState.brickGameStarted) {
-                        gameState.brickBall.x = gameState.brickPaddle.x + 50;
+                        gameState.brickBall.x = gameState.brickPaddle.x + gameState.brickPaddle.width/2;
                     }
                 }
                 if(keys['ArrowRight'] || keys['d'] || keys['D']) {
-                    gameState.brickPaddle.x = Math.min(700, gameState.brickPaddle.x + 8);
+                    gameState.brickPaddle.x = Math.min(800 - gameState.brickPaddle.width, gameState.brickPaddle.x + 8);
                     if(!gameState.brickGameStarted) {
-                        gameState.brickBall.x = gameState.brickPaddle.x + 50;
+                        gameState.brickBall.x = gameState.brickPaddle.x + gameState.brickPaddle.width/2;
                     }
                 }
+                
+                // Update powerups
+                gameState.brickPowerups = gameState.brickPowerups.filter(powerup => {
+                    powerup.y += powerup.dy;
+                    
+                    // Check if caught by paddle
+                    if(powerup.y + powerup.height >= gameState.brickPaddle.y &&
+                       powerup.y <= gameState.brickPaddle.y + gameState.brickPaddle.height &&
+                       powerup.x + powerup.width >= gameState.brickPaddle.x &&
+                       powerup.x <= gameState.brickPaddle.x + gameState.brickPaddle.width) {
+                        activatePowerup(powerup);
+                        return false;
+                    }
+                    
+                    // Remove if off screen
+                    if(powerup.y > 600) return false;
+                    return true;
+                });
                 
                 if(gameState.brickGameStarted) {
                     gameState.brickBall.x += gameState.brickBall.dx;
                     gameState.brickBall.y += gameState.brickBall.dy;
+                    
+                    // Check if ball is stuck
+                    if(Math.abs(gameState.brickBall.y - lastBallY) < 2) {
+                        ballStuckCounter++;
+                        if(ballStuckCounter > 120) {
+                            resetBall();
+                            return;
+                        }
+                    } else {
+                        ballStuckCounter = 0;
+                    }
+                    lastBallY = gameState.brickBall.y;
                     
                     if(gameState.brickBall.x <= gameState.brickBall.radius || 
                        gameState.brickBall.x >= 800 - gameState.brickBall.radius) {
@@ -1729,6 +2652,7 @@
                         gameState.brickBall.dy = -Math.abs(gameState.brickBall.dy);
                         const hitPos = (gameState.brickBall.x - gameState.brickPaddle.x) / gameState.brickPaddle.width;
                         gameState.brickBall.dx = (hitPos - 0.5) * 8;
+                        ballStuckCounter = 0;
                     }
                     
                     if(gameState.brickBall.y > 600) {
@@ -1741,8 +2665,8 @@
                             return;
                         }
                         
-                        gameState.brickBall = {x: gameState.brickPaddle.x + 50, y: 300, dx: 0, dy: 0, radius: 8};
-                        gameState.brickGameStarted = false;
+                        resetBall();
+                        return;
                     }
                     
                     for(let i = gameState.bricks.length - 1; i >= 0; i--) {
@@ -1751,10 +2675,21 @@
                            gameState.brickBall.x - gameState.brickBall.radius <= brick.x + brick.width &&
                            gameState.brickBall.y + gameState.brickBall.radius >= brick.y &&
                            gameState.brickBall.y - gameState.brickBall.radius <= brick.y + brick.height) {
-                            gameState.brickBall.dy *= -1;
+                            
+                            // Fireball doesn't bounce
+                            if(gameState.activePowerup !== 'fireball') {
+                                gameState.brickBall.dy *= -1;
+                            }
+                            
+                            // Spawn powerup randomly (20% chance)
+                            if(Math.random() < 0.2) {
+                                spawnPowerup(brick.x + brick.width/2 - 20, brick.y);
+                            }
+                            
                             gameState.bricks.splice(i, 1);
                             gameState.brickScore += 10;
                             document.getElementById('brickScore').textContent = gameState.brickScore;
+                            ballStuckCounter = 0;
                             
                             if(gameState.bricks.length === 0) {
                                 gameState.brickLevel++;
@@ -1762,33 +2697,75 @@
                                 gameState.brickBall.dx *= 1.1;
                                 gameState.brickBall.dy *= 1.1;
                                 createBricks();
-                                gameState.brickBall = {x: gameState.brickPaddle.x + 50, y: 300, dx: 0, dy: 0, radius: 8};
-                                gameState.brickGameStarted = false;
+                                resetBall();
+                                return;
                             }
                             break;
                         }
                     }
                 }
                 
+                // Draw everything
                 ctx.fillStyle = '#000';
                 ctx.fillRect(0, 0, 800, 600);
                 
+                // Draw paddle (glow if big paddle active)
+                if(gameState.activePowerup === 'bigpaddle') {
+                    ctx.shadowBlur = 20;
+                    ctx.shadowColor = '#00ffff';
+                }
                 ctx.fillStyle = '#fff';
                 ctx.fillRect(gameState.brickPaddle.x, gameState.brickPaddle.y, 
                            gameState.brickPaddle.width, gameState.brickPaddle.height);
+                ctx.shadowBlur = 0;
                 
+                // Draw ball (with special effects)
                 ctx.beginPath();
                 ctx.arc(gameState.brickBall.x, gameState.brickBall.y, 
                        gameState.brickBall.radius, 0, Math.PI * 2);
-                ctx.fillStyle = '#fff';
+                
+                if(gameState.activePowerup === 'fireball') {
+                    ctx.fillStyle = '#ff8c00';
+                    ctx.shadowBlur = 15;
+                    ctx.shadowColor = '#ff4500';
+                } else if(gameState.activePowerup === 'speedup') {
+                    ctx.fillStyle = '#ff0000';
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = '#ff0000';
+                } else if(gameState.activePowerup === 'slowdown') {
+                    ctx.fillStyle = '#00ff00';
+                } else {
+                    ctx.fillStyle = '#fff';
+                }
+                
                 ctx.fill();
                 ctx.closePath();
+                ctx.shadowBlur = 0;
                 
+                // Draw bricks
                 for(let brick of gameState.bricks) {
                     ctx.fillStyle = brick.color;
                     ctx.fillRect(brick.x, brick.y, brick.width, brick.height);
                     ctx.strokeStyle = '#000';
                     ctx.strokeRect(brick.x, brick.y, brick.width, brick.height);
+                    
+                    // Draw powerup symbol on special bricks
+                    if(brick.hasPowerup) {
+                        ctx.fillStyle = '#ffd700';
+                        ctx.font = '14px Arial';
+                        ctx.fillText('⭐', brick.x + brick.width/2 - 7, brick.y + brick.height/2 + 5);
+                    }
+                }
+                
+                // Draw falling powerups
+                for(let powerup of gameState.brickPowerups) {
+                    ctx.fillStyle = powerup.color;
+                    ctx.fillRect(powerup.x, powerup.y, powerup.width, powerup.height);
+                    ctx.strokeStyle = '#000';
+                    ctx.strokeRect(powerup.x, powerup.y, powerup.width, powerup.height);
+                    ctx.fillStyle = '#000';
+                    ctx.font = 'bold 16px Arial';
+                    ctx.fillText(powerup.symbol, powerup.x + 10, powerup.y + 15);
                 }
                 
                 requestAnimationFrame(gameLoop);
@@ -1896,6 +2873,36 @@
             const canvas = document.getElementById('dinoCanvas');
             const ctx = canvas.getContext('2d');
             
+            // Load images with CORS
+            const dinoImg = new Image();
+            dinoImg.crossOrigin = "anonymous";
+            dinoImg.src = 'https://codehs.com/uploads/ff1bb4e14d07f7be596ee344358e8278';
+            
+            const cactusImg = new Image();
+            cactusImg.crossOrigin = "anonymous";
+            cactusImg.src = 'https://codehs.com/uploads/9d2cc6be4e6a65e47ae827a3670fe62f';
+            
+            let imagesLoaded = false;
+            let imagesLoadedCount = 0;
+            
+            dinoImg.onload = () => {
+                imagesLoadedCount++;
+                if(imagesLoadedCount === 2) imagesLoaded = true;
+            };
+            
+            cactusImg.onload = () => {
+                imagesLoadedCount++;
+                if(imagesLoadedCount === 2) imagesLoaded = true;
+            };
+            
+            dinoImg.onerror = () => {
+                console.log('Dino image failed to load, using fallback');
+            };
+            
+            cactusImg.onerror = () => {
+                console.log('Cactus image failed to load, using fallback');
+            };
+            
             gameState.dinoPlayer = {x: 50, y: 200, vy: 0, jumping: false, width: 40, height: 50};
             gameState.dinoObstacles = [];
             gameState.dinoScore = 0;
@@ -1935,13 +2942,28 @@
                         gameState.dinoPlayer.jumping = false;
                     }
                     
+                    // Spawn cactus with minimum spacing check
                     if(Math.random() < 0.02) {
-                        gameState.dinoObstacles.push({
-                            x: 800,
-                            y: 220,
-                            width: 20,
-                            height: 30
-                        });
+                        // Check if there's enough space from the last obstacle
+                        const minSpacing = 250; // Minimum pixels between cacti (enough for a jump)
+                        let canSpawn = true;
+                        
+                        if(gameState.dinoObstacles.length > 0) {
+                            const lastObstacle = gameState.dinoObstacles[gameState.dinoObstacles.length - 1];
+                            // Only spawn if last obstacle is far enough away
+                            if(lastObstacle.x > 800 - minSpacing) {
+                                canSpawn = false;
+                            }
+                        }
+                        
+                        if(canSpawn) {
+                            gameState.dinoObstacles.push({
+                                x: 800,
+                                y: 220,
+                                width: 30,
+                                height: 30
+                            });
+                        }
                     }
                     
                     gameState.dinoObstacles = gameState.dinoObstacles.filter(obs => {
@@ -1966,19 +2988,46 @@
                     });
                 }
                 
+                // Background
                 ctx.fillStyle = '#f0f0f0';
                 ctx.fillRect(0, 0, 800, 300);
                 
+                // Ground line
                 ctx.fillStyle = '#333';
                 ctx.fillRect(0, 250, 800, 2);
                 
-                ctx.fillStyle = '#2c3e50';
-                ctx.fillRect(gameState.dinoPlayer.x, gameState.dinoPlayer.y, 
-                           gameState.dinoPlayer.width, gameState.dinoPlayer.height);
+                // Draw dino with image or fallback
+                try {
+                    if(dinoImg.complete && dinoImg.naturalWidth > 0) {
+                        ctx.drawImage(dinoImg, gameState.dinoPlayer.x, gameState.dinoPlayer.y, 
+                                   gameState.dinoPlayer.width, gameState.dinoPlayer.height);
+                    } else {
+                        throw new Error('Image not ready');
+                    }
+                } catch(e) {
+                    // Fallback - draw a simple dino shape
+                    ctx.fillStyle = '#2c3e50';
+                    ctx.fillRect(gameState.dinoPlayer.x, gameState.dinoPlayer.y, 
+                               gameState.dinoPlayer.width, gameState.dinoPlayer.height);
+                    // Head
+                    ctx.fillRect(gameState.dinoPlayer.x + 25, gameState.dinoPlayer.y - 10, 15, 15);
+                }
                 
-                ctx.fillStyle = '#27ae60';
+                // Draw cactus obstacles with image or fallback
                 for(let obs of gameState.dinoObstacles) {
-                    ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+                    try {
+                        if(cactusImg.complete && cactusImg.naturalWidth > 0) {
+                            ctx.drawImage(cactusImg, obs.x, obs.y, obs.width, obs.height);
+                        } else {
+                            throw new Error('Image not ready');
+                        }
+                    } catch(e) {
+                        // Fallback - draw a simple cactus shape
+                        ctx.fillStyle = '#27ae60';
+                        ctx.fillRect(obs.x, obs.y, obs.width, obs.height);
+                        ctx.fillRect(obs.x - 5, obs.y + 5, 10, 10);
+                        ctx.fillRect(obs.x + obs.width - 5, obs.y + 5, 10, 10);
+                    }
                 }
                 
                 requestAnimationFrame(gameLoop);
@@ -2005,7 +3054,24 @@
             const canvas = document.getElementById('flappyCanvas');
             const ctx = canvas.getContext('2d');
             
-            gameState.flappyBird = {x: 100, y: 300, vy: 0, radius: 15};
+            // Load images with CORS
+            const birdImg = new Image();
+            birdImg.crossOrigin = "anonymous";
+            birdImg.src = 'https://codehs.com/uploads/a0cbde1024ef95ac9a936ea571787917';
+            
+            const pipeImg = new Image();
+            pipeImg.crossOrigin = "anonymous";
+            pipeImg.src = 'https://codehs.com/uploads/81ce4ba736af8016d0a2cd6e47f96bf6';
+            
+            birdImg.onerror = () => {
+                console.log('Bird image failed to load, using fallback');
+            };
+            
+            pipeImg.onerror = () => {
+                console.log('Pipe image failed to load, using fallback');
+            };
+            
+            gameState.flappyBird = {x: 100, y: 300, vy: 0, width: 40, height: 30};
             gameState.flappyPipes = [];
             gameState.flappyScore = 0;
             gameState.flappyRunning = true;
@@ -2014,7 +3080,7 @@
             const gravity = 0.5;
             const flapPower = -8;
             const pipeGap = 150;
-            const pipeWidth = 50;
+            const pipeWidth = 60;
             
             document.addEventListener('keydown', e => {
                 if((e.code === 'Space' || e.key === ' ') && gameState.flappyRunning) {
@@ -2039,8 +3105,8 @@
                     gameState.flappyBird.vy += gravity;
                     gameState.flappyBird.y += gameState.flappyBird.vy;
                     
-                    if(gameState.flappyBird.y - gameState.flappyBird.radius <= 0 || 
-                       gameState.flappyBird.y + gameState.flappyBird.radius >= 600) {
+                    if(gameState.flappyBird.y <= 0 || 
+                       gameState.flappyBird.y + gameState.flappyBird.height >= 600) {
                         gameState.flappyRunning = false;
                         alert('Game Over! Score: ' + gameState.flappyScore);
                         return;
@@ -2068,10 +3134,10 @@
                             pipe.scored = true;
                         }
                         
-                        if(gameState.flappyBird.x + gameState.flappyBird.radius > pipe.x &&
-                           gameState.flappyBird.x - gameState.flappyBird.radius < pipe.x + pipeWidth) {
-                            if(gameState.flappyBird.y - gameState.flappyBird.radius < pipe.topHeight ||
-                               gameState.flappyBird.y + gameState.flappyBird.radius > pipe.bottomY) {
+                        if(gameState.flappyBird.x + gameState.flappyBird.width > pipe.x &&
+                           gameState.flappyBird.x < pipe.x + pipeWidth) {
+                            if(gameState.flappyBird.y < pipe.topHeight ||
+                               gameState.flappyBird.y + gameState.flappyBird.height > pipe.bottomY) {
                                 gameState.flappyRunning = false;
                                 alert('Game Over! Score: ' + gameState.flappyScore);
                                 return false;
@@ -2082,21 +3148,71 @@
                     });
                 }
                 
+                // Sky background
                 ctx.fillStyle = '#87CEEB';
                 ctx.fillRect(0, 0, 400, 600);
                 
-                ctx.fillStyle = '#2ecc71';
+                // Draw pipes with images or fallback
                 for(let pipe of gameState.flappyPipes) {
-                    ctx.fillRect(pipe.x, 0, pipeWidth, pipe.topHeight);
-                    ctx.fillRect(pipe.x, pipe.bottomY, pipeWidth, 600 - pipe.bottomY);
+                    try {
+                        if(pipeImg.complete && pipeImg.naturalWidth > 0) {
+                            // Top pipe (flipped)
+                            ctx.save();
+                            ctx.translate(pipe.x + pipeWidth/2, pipe.topHeight/2);
+                            ctx.rotate(Math.PI);
+                            ctx.drawImage(pipeImg, -pipeWidth/2, -pipe.topHeight/2, pipeWidth, pipe.topHeight);
+                            ctx.restore();
+                            
+                            // Bottom pipe
+                            ctx.drawImage(pipeImg, pipe.x, pipe.bottomY, pipeWidth, 600 - pipe.bottomY);
+                        } else {
+                            throw new Error('Image not ready');
+                        }
+                    } catch(e) {
+                        // Fallback - simple pipes
+                        ctx.fillStyle = '#2ecc71';
+                        ctx.fillRect(pipe.x, 0, pipeWidth, pipe.topHeight);
+                        ctx.fillRect(pipe.x, pipe.bottomY, pipeWidth, 600 - pipe.bottomY);
+                        // Pipe caps
+                        ctx.fillStyle = '#27ae60';
+                        ctx.fillRect(pipe.x - 5, pipe.topHeight - 20, pipeWidth + 10, 20);
+                        ctx.fillRect(pipe.x - 5, pipe.bottomY, pipeWidth + 10, 20);
+                    }
                 }
                 
-                ctx.beginPath();
-                ctx.arc(gameState.flappyBird.x, gameState.flappyBird.y, 
-                       gameState.flappyBird.radius, 0, Math.PI * 2);
-                ctx.fillStyle = '#f39c12';
-                ctx.fill();
-                ctx.closePath();
+                // Draw bird with image or fallback
+                try {
+                    if(birdImg.complete && birdImg.naturalWidth > 0) {
+                        // Rotate bird based on velocity for more realism
+                        ctx.save();
+                        ctx.translate(gameState.flappyBird.x + gameState.flappyBird.width/2, 
+                                    gameState.flappyBird.y + gameState.flappyBird.height/2);
+                        const rotation = Math.min(Math.max(gameState.flappyBird.vy * 0.05, -0.5), 0.5);
+                        ctx.rotate(rotation);
+                        ctx.drawImage(birdImg, -gameState.flappyBird.width/2, -gameState.flappyBird.height/2,
+                                   gameState.flappyBird.width, gameState.flappyBird.height);
+                        ctx.restore();
+                    } else {
+                        throw new Error('Image not ready');
+                    }
+                } catch(e) {
+                    // Fallback - simple bird
+                    ctx.beginPath();
+                    ctx.arc(gameState.flappyBird.x + gameState.flappyBird.width/2, 
+                           gameState.flappyBird.y + gameState.flappyBird.height/2, 
+                           15, 0, Math.PI * 2);
+                    ctx.fillStyle = '#f39c12';
+                    ctx.fill();
+                    ctx.closePath();
+                    // Eye
+                    ctx.beginPath();
+                    ctx.arc(gameState.flappyBird.x + gameState.flappyBird.width/2 + 5, 
+                           gameState.flappyBird.y + gameState.flappyBird.height/2 - 3, 
+                           3, 0, Math.PI * 2);
+                    ctx.fillStyle = '#000';
+                    ctx.fill();
+                    ctx.closePath();
+                }
                 
                 requestAnimationFrame(gameLoop);
             }
